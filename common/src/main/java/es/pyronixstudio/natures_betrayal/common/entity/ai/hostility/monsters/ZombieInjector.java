@@ -2,15 +2,19 @@ package es.pyronixstudio.natures_betrayal.common.entity.ai.hostility.monsters;
 
 import es.pyronixstudio.natures_betrayal.common.entity.ai.IClassTypeInjector;
 import es.pyronixstudio.natures_betrayal.common.entity.custom_phantom.PhantomRiderGoal;
+import es.pyronixstudio.natures_betrayal.common.entity.goals.BreakBlocksGoal;
 import es.pyronixstudio.natures_betrayal.common.entity.goals.BridgeGoal;
 import es.pyronixstudio.natures_betrayal.common.entity.goals.MobBreakGoal;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.GoalSelector;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
+import net.minecraft.world.entity.ai.goal.RemoveBlockGoal;
 import net.minecraft.world.entity.ai.goal.WrappedGoal;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
 
 public class ZombieInjector implements IClassTypeInjector {
 
@@ -23,6 +27,7 @@ public class ZombieInjector implements IClassTypeInjector {
 
     @Override
     public void inject(Mob mob, GoalSelector goalSelector, GoalSelector targetSelector, EntityType<?> entityType, Level level) {
+        if(!(mob instanceof PathfinderMob pf))return;
         desplazarGoals(2, goalSelector);
 
         WrappedGoal zombieAttack = cutWrappedGoal(goalSelector, MeleeAttackGoal.class);
@@ -30,11 +35,12 @@ public class ZombieInjector implements IClassTypeInjector {
         if (zombieAttack != null) {
             int priority = zombieAttack.getPriority();
 
-            goalSelector.addGoal(priority, new MobBreakGoal(mob));
-            goalSelector.addGoal(priority + 1, new BridgeGoal(mob));
+            goalSelector.addGoal(priority, new MobBreakGoal(pf));
+            goalSelector.addGoal(priority + 1, new BridgeGoal(pf));
             goalSelector.addGoal(priority + 2, zombieAttack.getGoal());
 
-            goalSelector.addGoal(priority + 3, new PhantomRiderGoal(mob));
+            goalSelector.addGoal(priority + 3, new PhantomRiderGoal(pf));
+            goalSelector.addGoal(priority + 4, new BreakBlocksGoal(pf,1.0F, 9, 3, Blocks.CHEST, Blocks.TORCH, Blocks.WALL_TORCH));
         }
     }
 }
