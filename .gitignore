@@ -1,7 +1,6 @@
 ### Gradle ###
 .gradle
 build/
-
 !**/src/**/build/
 
 ### IntelliJ IDEA ###
@@ -47,3 +46,4 @@ common/build/
 fabric/build/
 neoforge/build/
 forge/build/
+doc/

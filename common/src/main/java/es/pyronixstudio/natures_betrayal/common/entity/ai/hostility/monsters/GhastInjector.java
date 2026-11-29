@@ -24,7 +24,6 @@ public class GhastInjector implements IClassTypeInjector {
     @Override
     public void inject(Mob mob, GoalSelector goalSelector, GoalSelector targetSelector, EntityType<?> entityType, Level level) {
         Ghast ghast = (Ghast)mob;
-        //Borramos el nearest de mojang pk tiene un predicate de altura vertical hardcodeado
         WrappedGoal wrappedGoal = cutWrappedGoal(targetSelector, NearestAttackableTargetGoal.class);
         if(wrappedGoal == null)
             return;

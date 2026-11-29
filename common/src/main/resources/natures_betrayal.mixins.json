@@ -3,6 +3,8 @@
   "package": "es.pyronixstudio.natures_betrayal.common.mixins",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "mobs.accessor.EndermanAccessor",
+    "mobs.accessor.NearestAttackableTargetGoalAccessor",
     "mobs.accessor.TargetGoalAccessor",
     "mobs.injects.FishMixin",
     "mobs.injects.FishMoveControlMixin",
@@ -14,6 +16,7 @@
     "mobs.injects.MobMixin",
     "mobs.injects.NearestAttackableTargetGoalMixin",
     "mobs.injects.PoisonMobEffectMixin",
+    "mobs.injects.RangedBowAttackGoalMixin",
     "mobs.injects.SkeletonAimBotMixin",
     "mobs.injects.SkeletonMixin",
     "mobs.injects.SpiderTargetGoalMixin",

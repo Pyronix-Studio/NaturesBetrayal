@@ -9,6 +9,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.AbstractSkeleton;
+import net.minecraft.world.entity.monster.EnderMan;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -49,6 +50,7 @@ public abstract class SkeletonMixin extends Monster {
                 difficulty,
                 random
         );
+
     }
 
     @Inject(method = "aiStep", at = @At("TAIL"))
@@ -57,14 +59,12 @@ public abstract class SkeletonMixin extends Monster {
         if(target == null || !target.isAlive())return;
         if(!naturesBetrayal$isInMele(target)){
             if(naturesBetrayal$meleeWeaponActivated){
-                naturesBetrayal$meleeWeaponActivated = false;
-                setItemSlot(EquipmentSlot.MAINHAND, naturesBetrayal$rangedWeapon);
+                naturesBetrayal$SetrangedWeapon();
             }
             return;
         }
         if(!naturesBetrayal$meleeWeaponActivated){
-            setItemSlot(EquipmentSlot.MAINHAND, naturesBetrayal$meleeWeapon);
-            naturesBetrayal$meleeWeaponActivated = true;
+                naturesBetrayal$SetmeleeWeapon();
         }
     }
 
@@ -89,5 +89,17 @@ public abstract class SkeletonMixin extends Monster {
         compound.put(Registries.KEYS.RANGED_WEAPON, naturesBetrayal$rangedWeapon.save(registryAccess()));
         compound.put(Registries.KEYS.MELEE_WEAPON, naturesBetrayal$meleeWeapon.save(registryAccess()));
 
+    }
+
+    @Unique
+    private void naturesBetrayal$SetmeleeWeapon(){
+        naturesBetrayal$meleeWeaponActivated = true;
+        setItemSlot(EquipmentSlot.MAINHAND, naturesBetrayal$meleeWeapon);
+    }
+
+    @Unique
+    private void naturesBetrayal$SetrangedWeapon(){
+        naturesBetrayal$meleeWeaponActivated = false;
+        setItemSlot(EquipmentSlot.MAINHAND, naturesBetrayal$rangedWeapon);
     }
 }

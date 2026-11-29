@@ -1,6 +1,9 @@
 package es.pyronixstudio.natures_betrayal.common.entity.goals;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.level.Level;
@@ -10,10 +13,11 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.Arrays;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 public class BreakBlocksGoal extends AbstractRemoveBlockGoal {
-    private Set<Block> blocks = new HashSet<>();
+    private final Set<Block> blocks = new HashSet<>();
     private float breakSpeed = 0.5F;
     private float breakProgress;
     private int lastStage = -1;
@@ -27,6 +31,17 @@ public class BreakBlocksGoal extends AbstractRemoveBlockGoal {
     protected boolean isValidBlock(LevelReader level, BlockPos pos) {
         BlockState state = level.getBlockState(pos);
         return blocks.contains(state.getBlock());
+    }
+
+    public void addBlocksInTag(TagKey<Block> tagKey){
+       for(Holder<Block> blockHolder : BuiltInRegistries.BLOCK.getTagOrEmpty(tagKey)){
+           Block block = blockHolder.value();
+           this.blocks.add(block);
+       }
+    }
+    public void addAllBlocksInTag(List<TagKey<Block>> tagKeys){
+        for(TagKey<Block> tag : tagKeys)
+            addBlocksInTag(tag);
     }
 
     @Override
@@ -84,7 +99,7 @@ public class BreakBlocksGoal extends AbstractRemoveBlockGoal {
 
     private void clearCracks() {
         Level level = removerMob.level();
-        if (!level.isClientSide && this.blockPos != null) {
+        if (!level.isClientSide) {
             level.destroyBlockProgress(removerMob.getId(), this.blockPos, -1);
         }
     }
@@ -93,9 +108,6 @@ public class BreakBlocksGoal extends AbstractRemoveBlockGoal {
         return blocks;
     }
 
-    public void setBlocks(Set<Block> blocks) {
-        this.blocks = blocks;
-    }
 
     public float getBreakSpeed() {
         return breakSpeed;

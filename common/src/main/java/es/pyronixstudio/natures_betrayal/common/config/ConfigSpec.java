@@ -14,13 +14,16 @@ import java.nio.file.Path;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.Deque;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
 public class ConfigSpec {
@@ -161,7 +164,92 @@ public class ConfigSpec {
         return result;
     }
 
-    // --- Entry ---
+    private static String unquote(String value) {
+        if (value.length() >= 2 &&
+                ((value.startsWith("\"") && value.endsWith("\"")) ||
+                 (value.startsWith("'") && value.endsWith("'")))) {
+            return value.substring(1, value.length() - 1);
+        }
+        return value;
+    }
+
+    private static String stringValue(Object raw) {
+        if (raw instanceof CharSequence value) {
+            return unquote(value.toString().trim());
+        }
+        return String.valueOf(raw);
+    }
+
+    private static Object objectValue(Object raw) {
+        if (raw instanceof Number || raw instanceof Boolean || raw instanceof Enum<?>) {
+            return raw;
+        }
+        String value = stringValue(raw);
+        if (value.equalsIgnoreCase("true")) return Boolean.TRUE;
+        if (value.equalsIgnoreCase("false")) return Boolean.FALSE;
+        if (value.matches("[+-]?\\d+")) {
+            try {
+                return Long.valueOf(value);
+            } catch (NumberFormatException ignored) {
+            }
+        }
+        if (value.matches("[+-]?(\\d+\\.\\d*|\\.\\d+|\\d+[eE][+-]?\\d+|\\d+\\.\\d*[eE][+-]?\\d+|\\.\\d+[eE][+-]?\\d+)")) {
+            try {
+                return Double.valueOf(value);
+            } catch (NumberFormatException ignored) {
+            }
+        }
+        return value;
+    }
+
+    private static Integer integerValue(Object raw) {
+        return raw instanceof Number number ? number.intValue() : Integer.valueOf(stringValue(raw));
+    }
+
+    private static Long longValue(Object raw) {
+        return raw instanceof Number number ? number.longValue() : Long.valueOf(stringValue(raw));
+    }
+
+    private static Float floatValue(Object raw) {
+        return raw instanceof Number number ? number.floatValue() : Float.valueOf(stringValue(raw));
+    }
+
+    private static Double doubleValue(Object raw) {
+        return raw instanceof Number number ? number.doubleValue() : Double.valueOf(stringValue(raw));
+    }
+
+    private static boolean sameConfigValue(Object raw, Object normalized) {
+        if (raw instanceof Collection<?> rawList && normalized instanceof List<?> list) {
+            if (rawList.size() != list.size()) return false;
+            Iterator<?> left = rawList.iterator();
+            Iterator<?> right = list.iterator();
+            while (left.hasNext() && right.hasNext()) {
+                if (!sameScalar(left.next(), right.next())) return false;
+            }
+            return true;
+        }
+        return sameScalar(raw, normalized);
+    }
+
+    private static boolean sameScalar(Object left, Object right) {
+        Object a = left instanceof Enum<?> e ? e.name() : left;
+        Object b = right instanceof Enum<?> e ? e.name() : right;
+        if (a instanceof Number na && b instanceof Number nb) {
+            return Double.compare(na.doubleValue(), nb.doubleValue()) == 0;
+        }
+        return Objects.equals(a, b);
+    }
+
+    @SuppressWarnings("unchecked")
+    private static <E> E cast(Object value) {
+        return (E) value;
+    }
+
+    private static <E extends Enum<E>> Function<Object, E> enumParser(Class<E> enumClass) {
+        return raw -> enumClass.isInstance(raw)
+                ? enumClass.cast(raw)
+                : Enum.valueOf(enumClass, stringValue(raw).toUpperCase(Locale.ROOT));
+    }
 
     public static class Entry<T> {
         protected final String key;
@@ -210,6 +298,95 @@ public class ConfigSpec {
         @SuppressWarnings("unchecked")
         protected T fromConfigValue(Object raw) {
             return (T) raw;
+        }
+    }
+
+    /**
+     * List entry. Accepts real TOML arrays, comma-separated strings (with or
+     * without brackets) and arrays of any other type supported by night-config.
+     * Invalid elements are skipped; if none of the elements can be parsed the
+     * default value is used.
+     */
+    public static class ListEntry<E> extends Entry<List<E>> {
+        private final Function<Object, E> elementParser;
+
+        private ListEntry(ConfigSpec spec, String key, List<E> defaultValue,
+                          Function<Object, E> elementParser, List<String> comments) {
+            super(spec, key, List.copyOf(defaultValue), comments);
+            this.elementParser = elementParser;
+        }
+
+        @Override
+        void applyDefault(CommentedFileConfig config) {
+            Object raw = config.get(key);
+            if (raw == null) {
+                config.set(key, toConfigValue(defaultValue));
+                return;
+            }
+            List<E> valid = normalize(fromConfigValue(raw));
+            if (!sameConfigValue(raw, toConfigValue(valid))) {
+                config.set(key, toConfigValue(valid));
+            }
+        }
+
+        @Override
+        protected List<E> fromConfigValue(Object raw) {
+            List<Object> items;
+            if (raw instanceof Collection<?> collection) {
+                items = new ArrayList<>(collection);
+            } else if (raw instanceof Object[] array) {
+                items = Arrays.asList(array);
+            } else if (raw instanceof CharSequence text) {
+                items = new ArrayList<>(splitCommaSeparated(text.toString()));
+            } else {
+                return defaultValue;
+            }
+
+            List<E> result = new ArrayList<>(items.size());
+            for (Object item : items) {
+                if (item == null) continue;
+                try {
+                    E parsed = elementParser.apply(item);
+                    if (parsed != null) result.add(parsed);
+                } catch (RuntimeException ignored) {
+                    // Ignore invalid elements instead of breaking the whole config.
+                }
+            }
+            return result.isEmpty() && !items.isEmpty() ? defaultValue : result;
+        }
+
+        @Override
+        protected List<E> normalize(List<E> value) {
+            if (value == null) return defaultValue;
+            List<E> result = new ArrayList<>(value.size());
+            for (E element : value) {
+                if (element != null) result.add(element);
+            }
+            return List.copyOf(result);
+        }
+
+        @Override
+        protected Object toConfigValue(List<E> value) {
+            List<Object> result = new ArrayList<>();
+            for (E element : normalize(value)) {
+                result.add(element instanceof Enum<?> e ? e.name() : element);
+            }
+            return result;
+        }
+
+        private static List<String> splitCommaSeparated(String text) {
+            String value = text.trim();
+            if (value.startsWith("[") && value.endsWith("]")) {
+                value = value.substring(1, value.length() - 1);
+            }
+            if (value.isBlank()) return List.of();
+
+            List<String> items = new ArrayList<>();
+            for (String part : value.split(",", -1)) {
+                String item = unquote(part.trim());
+                if (!item.isEmpty()) items.add(item);
+            }
+            return items;
         }
     }
 
@@ -398,6 +575,46 @@ public class ConfigSpec {
                 return builder.defineEnum(key, defaultValue, allowed);
             }
 
+            public <E> ListEntry<E> defineList(String key, List<E> defaultValue) {
+                return builder.defineList(key, defaultValue);
+            }
+
+            public <E> ListEntry<E> defineList(String key, List<E> defaultValue, Function<Object, E> elementParser) {
+                return builder.defineList(key, defaultValue, elementParser);
+            }
+
+            @SafeVarargs
+            @SuppressWarnings("varargs")
+            public final ListEntry<String> defineStringList(String key, String... defaultValue) {
+                return builder.defineStringList(key, defaultValue);
+            }
+
+            @SafeVarargs
+            @SuppressWarnings("varargs")
+            public final ListEntry<Object> defineObjectList(String key, Object... defaultValue) {
+                return builder.defineObjectList(key, defaultValue);
+            }
+
+            public ListEntry<Integer> defineIntList(String key, int... defaultValue) {
+                return builder.defineIntList(key, defaultValue);
+            }
+
+            public ListEntry<Long> defineLongList(String key, long... defaultValue) {
+                return builder.defineLongList(key, defaultValue);
+            }
+
+            public ListEntry<Float> defineFloatList(String key, float... defaultValue) {
+                return builder.defineFloatList(key, defaultValue);
+            }
+
+            public ListEntry<Double> defineDoubleList(String key, double... defaultValue) {
+                return builder.defineDoubleList(key, defaultValue);
+            }
+
+            public <E extends Enum<E>> ListEntry<E> defineEnumList(String key, List<E> defaultValue, Class<E> enumClass) {
+                return builder.defineEnumList(key, defaultValue, enumClass);
+            }
+
             public Section push(String section) {
                 return builder.push(section);
             }
@@ -447,6 +664,71 @@ public class ConfigSpec {
             String fullKey = resolveKey(key);
             return new EnumEntry<>(spec, fullKey, defaultValue,
                     defaultValue.getDeclaringClass(), c);
+        }
+
+        public <E> ListEntry<E> defineList(String key, List<E> defaultValue) {
+            return defineList(key, defaultValue, inferParser(defaultValue));
+        }
+
+        public <E> ListEntry<E> defineList(String key, List<E> defaultValue, Function<Object, E> elementParser) {
+            List<String> c = consumeComments();
+            return new ListEntry<>(spec, resolveKey(key), defaultValue, elementParser, c);
+        }
+
+        public ListEntry<String> defineStringList(String key, String... defaultValue) {
+            return defineList(key, Arrays.asList(defaultValue), raw -> cast(stringValue(raw)));
+        }
+
+        public ListEntry<Object> defineObjectList(String key, Object... defaultValue) {
+            return defineList(key, Arrays.asList(defaultValue), raw -> cast(objectValue(raw)));
+        }
+
+        public ListEntry<Integer> defineIntList(String key, int... defaultValue) {
+            return defineList(key, Arrays.stream(defaultValue).boxed().toList(), raw -> cast(integerValue(raw)));
+        }
+
+        public ListEntry<Long> defineLongList(String key, long... defaultValue) {
+            return defineList(key, Arrays.stream(defaultValue).boxed().toList(), raw -> cast(longValue(raw)));
+        }
+
+        public ListEntry<Float> defineFloatList(String key, float... defaultValue) {
+            List<Float> values = new ArrayList<>(defaultValue.length);
+            for (float value : defaultValue) {
+                values.add(value);
+            }
+            return defineList(key, values, raw -> cast(floatValue(raw)));
+        }
+
+        public ListEntry<Double> defineDoubleList(String key, double... defaultValue) {
+            return defineList(key, Arrays.stream(defaultValue).boxed().toList(), raw -> cast(doubleValue(raw)));
+        }
+
+        public <E extends Enum<E>> ListEntry<E> defineEnumList(String key, List<E> defaultValue, Class<E> enumClass) {
+            List<String> c = consumeComments();
+            c.add("Allowed Values: " + Arrays.stream(enumClass.getEnumConstants())
+                    .map(Enum::name)
+                    .collect(Collectors.joining(", ")));
+            return defineList(key, defaultValue, enumParser(enumClass));
+        }
+
+        private static <E> Function<Object, E> inferParser(List<E> defaultValue) {
+            for (E sample : defaultValue) {
+                if (sample == null) continue;
+                if (sample instanceof String) return raw -> cast(stringValue(raw));
+                if (sample instanceof Integer) return raw -> cast(integerValue(raw));
+                if (sample instanceof Long) return raw -> cast(longValue(raw));
+                if (sample instanceof Float) return raw -> cast(floatValue(raw));
+                if (sample instanceof Double) return raw -> cast(doubleValue(raw));
+                if (sample instanceof Boolean) return raw -> cast(Boolean.valueOf(stringValue(raw)));
+                if (sample instanceof Enum<?> e) return inferredEnumParser(e);
+                break;
+            }
+            return raw -> cast(objectValue(raw));
+        }
+
+        @SuppressWarnings({"unchecked", "rawtypes"})
+        private static <E> Function<Object, E> inferredEnumParser(Enum<?> sample) {
+            return (Function<Object, E>) (Function) enumParser((Class) sample.getDeclaringClass());
         }
 
         public ConfigSpec build() {

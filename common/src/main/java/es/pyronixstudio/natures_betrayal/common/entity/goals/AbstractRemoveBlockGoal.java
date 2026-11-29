@@ -14,7 +14,7 @@ import net.minecraft.world.level.pathfinder.Path;
 import java.util.HashMap;
 import java.util.Map;
 
-public abstract class AbstractRemoveBlockGoal extends MoveToBlockGoal {
+public abstract class AbstractRemoveBlockGoal extends MoveToNearBlock {
     protected final PathfinderMob removerMob;
     protected int ticksSinceReachedGoal;
     private final Map<Long, Long> unreachable = new HashMap<>();
@@ -32,7 +32,7 @@ public abstract class AbstractRemoveBlockGoal extends MoveToBlockGoal {
     protected abstract void tickDestroy(Level level, BlockPos pos, int ticksSinceReachedGoal);
 
     protected double getReachDistance() {
-        return 1.14D;
+        return 2.14D;
     }
 
     protected boolean canGrief() {
@@ -52,8 +52,8 @@ public abstract class AbstractRemoveBlockGoal extends MoveToBlockGoal {
     }
 
     private boolean canReachBlock() {
-        Path path = this.removerMob.getNavigation().createPath(this.blockPos, 1);
-        return path != null && path.canReach();
+
+        return this.findStandPos() != null;
     }
 
     @Override
@@ -87,11 +87,6 @@ public abstract class AbstractRemoveBlockGoal extends MoveToBlockGoal {
         super.stop();
         this.ticksSinceReachedGoal = 0;
         this.nextStartTick = reducedTickDelay(STOP_COOLDOWN);
-    }
-
-    @Override
-    protected BlockPos getMoveToTarget() {
-        return this.blockPos;
     }
 
     @Override

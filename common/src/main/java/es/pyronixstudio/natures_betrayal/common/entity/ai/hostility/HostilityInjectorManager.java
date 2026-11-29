@@ -4,7 +4,9 @@ import es.pyronixstudio.natures_betrayal.common.entity.ai.IClassTypeInjector;
 import es.pyronixstudio.natures_betrayal.common.entity.ai.hostility.animals.AttackModeInjector;
 import es.pyronixstudio.natures_betrayal.common.entity.ai.hostility.monsters.AttributesInjector;
 import es.pyronixstudio.natures_betrayal.common.entity.ai.hostility.monsters.CreeperInjector;
+import es.pyronixstudio.natures_betrayal.common.entity.ai.hostility.monsters.EnderManInjector;
 import es.pyronixstudio.natures_betrayal.common.entity.ai.hostility.monsters.GhastInjector;
+import es.pyronixstudio.natures_betrayal.common.entity.ai.hostility.monsters.SkeletonInjector;
 import es.pyronixstudio.natures_betrayal.common.entity.ai.hostility.monsters.SpiderInjector;import es.pyronixstudio.natures_betrayal.common.entity.ai.hostility.monsters.ZombieInjector;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
@@ -42,8 +44,10 @@ public class HostilityInjectorManager {
         registerInjector(AttackModeInjector::new);
         registerInjector(SpiderInjector::new);
         registerInjector(ZombieInjector::new);
+        registerInjector(SkeletonInjector::new);
         registerInjector(CreeperInjector::new);
         registerInjector(GhastInjector::new);
+        registerInjector(EnderManInjector::new);
     }
 
     public HostilityInjectorManager() {

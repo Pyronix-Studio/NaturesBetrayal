@@ -23,7 +23,6 @@ public class HurtIgnoreSpecieByTargetGoal extends HurtByTargetGoal {
         Iterator<Entity> it = list.iterator();
         while(it.hasNext()){
             Entity entity = it.next();
-            //Si no es un PathfinderMob no sirve de nada mandarlo a target
             if(!(entity instanceof PathfinderMob mobAllied)) {
                 it.remove();
                 continue;

@@ -9,6 +9,7 @@ import net.minecraft.world.level.Level;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Predicate;
 
 public interface IHostilityInjector {
 
@@ -22,6 +23,16 @@ public interface IHostilityInjector {
                 goalSelector.removeGoal(goal);
             }
 
+        }
+    }
+
+    default void borrarGoal(GoalSelector goalSelector, String simpleClassName) {
+        List<WrappedGoal> existing = new ArrayList<>(goalSelector.getAvailableGoals());
+        for (WrappedGoal wrappedGoal : existing) {
+            Goal goal = wrappedGoal.getGoal();
+            if (goal.getClass().getSimpleName().equals(simpleClassName)) {
+                goalSelector.removeGoal(goal);
+            }
         }
     }
 
@@ -43,6 +54,17 @@ public interface IHostilityInjector {
         for(WrappedGoal wrappedGoal : existing) {
             Goal goal = wrappedGoal.getGoal();
             if (goalClazz.isInstance(goal)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    default boolean containsGoal(GoalSelector goalSelector, Class<? extends Goal> goalClazz, Predicate<Goal> predicate){
+        List<WrappedGoal> existing = new ArrayList<>(goalSelector.getAvailableGoals());
+        for(WrappedGoal wrappedGoal : existing) {
+            Goal goal = wrappedGoal.getGoal();
+            if (goalClazz.isInstance(goal) && predicate.test(goal)) {
                 return true;
             }
         }
