@@ -81,6 +81,7 @@ public class BridgeGoal extends Goal {
     public boolean canContinueToUse() {
         if (GoalPaths.isMounted(mob)) return false;
         if (cachedTarget == null || !cachedTarget.isAlive()) return false;
+        if (mob.getTarget() != cachedTarget) return false;
         if (horizontalDistanceTo(cachedTarget) > HORIZONTAL_RANGE) return false;
 
         double yDiff = verticalDistanceTo(cachedTarget);
@@ -102,13 +103,12 @@ public class BridgeGoal extends Goal {
 
     @Override
     public void stop() {
-        if (cachedTarget != null) {
+        if (cachedTarget != null && cachedTarget.isAlive() && mob.getTarget() == cachedTarget) {
             mob.getNavigation().moveTo(cachedTarget, 1.0);
-        }
 
-        if (cachedTarget != null
-                && verticalDistanceTo(cachedTarget) > LEVEL_EPSILON) {
-            interruptedTarget = cachedTarget;
+            if (verticalDistanceTo(cachedTarget) > LEVEL_EPSILON) {
+                interruptedTarget = cachedTarget;
+            }
         }
         cachedTarget = null;
         cooldown = 0;
@@ -118,6 +118,7 @@ public class BridgeGoal extends Goal {
     @Override
     public void tick() {
         if (cachedTarget == null) return;
+        if (!cachedTarget.isAlive() || mob.getTarget() != cachedTarget) return;
 
         mob.getLookControl().setLookAt(cachedTarget, 30f, 30f);
 
