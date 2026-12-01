@@ -3,6 +3,7 @@ package es.pyronixstudio.natures_betrayal.common.config;
 import es.pyronixstudio.natures_betrayal.common.entity.ai.hostility.EnumAttackMode;
 
 import java.nio.file.Path;
+import java.util.List;
 
 public class NaturesBetrayalConfig {
 
@@ -18,7 +19,7 @@ public class NaturesBetrayalConfig {
     public static ConfigSpec.Entry<Boolean> XRAY_TARGET;
     public static ConfigSpec.Entry<Double> GROUND_MOVEMENT_SPEED_MODIFIER;
     public static ConfigSpec.Entry<Double> WATER_MOVEMENT_SPEED_MODIFIER;
-
+    public static ConfigSpec.Entry<List<String>> SEARCH_BLOCK_BREAK;
 
     public static ConfigSpec.Entry<Boolean> SPIDER_ATTACK_ON_LIGHT;
 
@@ -45,7 +46,22 @@ public class NaturesBetrayalConfig {
         GROUND_MOVEMENT_SPEED_MODIFIER = generalSection.comment("Speed multiplier for land mobs while chasing a target").define("ground_movement_speed_modifier", 1.2D, 0.0D, 1024.0D);
         WATER_MOVEMENT_SPEED_MODIFIER = generalSection.comment("Swimming speed multiplier, horizontal and vertical").define("water_movement_speed_modifier", 1.0D, 0.0D, 1024.0D);
         POISON_CAN_KILL = generalSection.comment("Pison can kill").define("poison_can_kill", true);
-
+        SEARCH_BLOCK_BREAK = generalSection.comment("Blocks and BlockTags that mobs try to find to break").defineList("search_block_break", List.of(
+                "minecraft:chest", "minecraft:barrel", "minecraft:wall_torch", "minecraft:torch", "minecraft:soul_torch", "minecraft:soul_wall_torch",
+                        "minecraft:redstone_torch", "minecraft:redstone_wall_torch", "minecraft:redstone_lamp",
+                        "minecraft:campfire", "minecraft:soul_campfire", "minecraft:lantern", "minecraft:soul_lantern", "minecraft:beacon",
+                        "minecraft:cauldron", "minecraft:enchanting_table", "minecraft:hopper", "minecraft:piston", "minecraft:sticky_piston",
+                        "minecraft:dropper", "minecraft:dispenser", "minecraft:crafter", "minecraft:trapped_chest", "minecraft:observer",
+                        "minecraft:brewing_stand", "minecraft:crafting_table", "minecraft:stonecutter", "minecraft:cartography_table",
+                        "minecraft:fletching_table", "minecraft:smithing_table", "minecraft:grindstone", "minecraft:loom", "minecraft:furnace",
+                        "minecraft:smoker", "minecraft:blast_furnace", "minecraft:composter", "minecraft:note_block", "minecraft:jukebox",
+                        "minecraft:conduit", "minecraft:lodestone", "minecraft:bookshelf", "minecraft:chiseled_bookshelf", "minecraft:lectern",
+                        "minecraft:respawn_anchor", "minecraft:end_rod",
+                        "minecraft:copper_bulb", "minecraft:exposed_copper_bulb", "minecraft:oxidized_copper_bulb",
+                        "minecraft:waxed_copper_bulb", "minecraft:waxed_exposed_copper_bulb", "minecraft:waxed_oxidized_copper_bulb",
+                        "minecraft:weathered_copper_bulb", "minecraft:waxed_weathered_copper_bulb",
+                        "minecraft:piston_head",
+                        "#minecraft:beds", "#minecraft:candles", "#minecraft:shulker_boxes", "#minecraft:anvil", "#minecraft:rails"));
         generalSection.pop();
 
         ConfigSpec.Builder.Section spiderSection = builder.push("Spider");

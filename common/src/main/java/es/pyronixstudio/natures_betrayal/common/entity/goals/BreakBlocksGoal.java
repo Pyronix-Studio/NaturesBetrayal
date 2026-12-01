@@ -1,9 +1,6 @@
 package es.pyronixstudio.natures_betrayal.common.entity.goals;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Holder;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.level.Level;
@@ -22,9 +19,15 @@ public class BreakBlocksGoal extends AbstractRemoveBlockGoal {
     private float breakProgress;
     private int lastStage = -1;
 
-    public BreakBlocksGoal(PathfinderMob removerMob, double speedModifier, int horizontalRange, int verticalRange, Block... blocks) {
+
+
+    public BreakBlocksGoal(PathfinderMob removerMob, double speedModifier, int horizontalRange, int verticalRange, List<Block> blocks) {
         super(removerMob, speedModifier, horizontalRange, verticalRange);
-        this.blocks.addAll(Arrays.asList(blocks));
+        this.blocks.addAll(blocks);
+    }
+
+    public BreakBlocksGoal(PathfinderMob removerMob, double speedModifier, int horizontalRange, int verticalRange, Block... blocks) {
+        this(removerMob, speedModifier, horizontalRange, verticalRange, Arrays.asList(blocks));
     }
 
     @Override
@@ -33,16 +36,6 @@ public class BreakBlocksGoal extends AbstractRemoveBlockGoal {
         return blocks.contains(state.getBlock());
     }
 
-    public void addBlocksInTag(TagKey<Block> tagKey){
-       for(Holder<Block> blockHolder : BuiltInRegistries.BLOCK.getTagOrEmpty(tagKey)){
-           Block block = blockHolder.value();
-           this.blocks.add(block);
-       }
-    }
-    public void addAllBlocksInTag(List<TagKey<Block>> tagKeys){
-        for(TagKey<Block> tag : tagKeys)
-            addBlocksInTag(tag);
-    }
 
     @Override
     public void start() {
