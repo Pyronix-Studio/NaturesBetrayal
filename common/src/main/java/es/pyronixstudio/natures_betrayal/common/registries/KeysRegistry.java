@@ -6,6 +6,7 @@ public class KeysRegistry {
 
     public final String RANGED_WEAPON = NaturesBetrayal.key("ranged_weapon");
     public final String MELEE_WEAPON = NaturesBetrayal.key("melee_weapon");
+    public final String MELEE_ACTIVATED = NaturesBetrayal.key("melee_activated");
 
 
 }

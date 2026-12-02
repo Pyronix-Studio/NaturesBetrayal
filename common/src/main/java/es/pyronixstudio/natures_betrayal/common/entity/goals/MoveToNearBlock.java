@@ -1,12 +1,13 @@
 package es.pyronixstudio.natures_betrayal.common.entity.goals;
 
-import java.util.EnumSet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.pathfinder.Path;
+
+import java.util.EnumSet;
 
 public abstract class MoveToNearBlock extends Goal {
     private static final int GIVE_UP_TICKS = 1200;

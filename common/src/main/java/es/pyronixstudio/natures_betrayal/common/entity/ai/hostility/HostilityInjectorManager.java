@@ -7,11 +7,12 @@ import es.pyronixstudio.natures_betrayal.common.entity.ai.hostility.monsters.Cre
 import es.pyronixstudio.natures_betrayal.common.entity.ai.hostility.monsters.EnderManInjector;
 import es.pyronixstudio.natures_betrayal.common.entity.ai.hostility.monsters.GhastInjector;
 import es.pyronixstudio.natures_betrayal.common.entity.ai.hostility.monsters.SkeletonInjector;
-import es.pyronixstudio.natures_betrayal.common.entity.ai.hostility.monsters.SpiderInjector;import es.pyronixstudio.natures_betrayal.common.entity.ai.hostility.monsters.ZombieInjector;
+import es.pyronixstudio.natures_betrayal.common.entity.ai.hostility.monsters.SpiderInjector;
+import es.pyronixstudio.natures_betrayal.common.entity.ai.hostility.monsters.ZombieInjector;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.GoalSelector;
-import net.minecraft.world.entity.monster.Spider;import net.minecraft.world.level.Level;
+import net.minecraft.world.level.Level;
 
 import java.util.LinkedHashSet;
 import java.util.Set;

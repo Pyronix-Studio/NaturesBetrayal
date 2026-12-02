@@ -78,6 +78,7 @@ public abstract class SkeletonMixin extends Monster {
    private void naturesBetrayal$readAdditionalSaveData(CompoundTag compoundTag, CallbackInfo ci){
         naturesBetrayal$rangedWeapon = ItemStack.parseOptional(registryAccess(), compoundTag.getCompound(Registries.KEYS.RANGED_WEAPON));
         naturesBetrayal$meleeWeapon = ItemStack.parseOptional(registryAccess(), compoundTag.getCompound(Registries.KEYS.MELEE_WEAPON));
+        naturesBetrayal$meleeWeaponActivated = compoundTag.getBoolean(Registries.KEYS.MELEE_ACTIVATED);
         if(naturesBetrayal$meleeWeapon == ItemStack.EMPTY)
             naturesBetrayal$meleeWeapon = new ItemStack(Items.IRON_SWORD);
 
@@ -88,6 +89,7 @@ public abstract class SkeletonMixin extends Monster {
         super.addAdditionalSaveData(compound);
         compound.put(Registries.KEYS.RANGED_WEAPON, naturesBetrayal$rangedWeapon.save(registryAccess()));
         compound.put(Registries.KEYS.MELEE_WEAPON, naturesBetrayal$meleeWeapon.save(registryAccess()));
+        compound.putBoolean(Registries.KEYS.MELEE_ACTIVATED, naturesBetrayal$meleeWeaponActivated);
 
     }
 

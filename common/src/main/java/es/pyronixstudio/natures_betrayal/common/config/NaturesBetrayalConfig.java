@@ -19,13 +19,14 @@ public class NaturesBetrayalConfig {
     public static ConfigSpec.Entry<Boolean> XRAY_TARGET;
     public static ConfigSpec.Entry<Double> GROUND_MOVEMENT_SPEED_MODIFIER;
     public static ConfigSpec.Entry<Double> WATER_MOVEMENT_SPEED_MODIFIER;
-    public static ConfigSpec.Entry<List<String>> SEARCH_BLOCK_BREAK;
+    public static ConfigSpec.Entry<List<String>> BLOCKS_TO_BREAK;
 
     public static ConfigSpec.Entry<Boolean> SPIDER_ATTACK_ON_LIGHT;
 
     public static ConfigSpec.Entry<Boolean> CREEPER_NOT_LINE_SIGHT;
 
     public static ConfigSpec.Entry<Double> SKELETON_MELEE_WEAPON;
+    public static ConfigSpec.Entry<Boolean> SKELETON_SLIDING_FIX;
 
     public static ConfigSpec.Entry<Boolean> GHAST_NOT_LINE_SIGHT;
     public static ConfigSpec.Entry<Double> GHAST_SHOOT_RANGE;
@@ -46,7 +47,7 @@ public class NaturesBetrayalConfig {
         GROUND_MOVEMENT_SPEED_MODIFIER = generalSection.comment("Speed multiplier for land mobs while chasing a target").define("ground_movement_speed_modifier", 1.2D, 0.0D, 1024.0D);
         WATER_MOVEMENT_SPEED_MODIFIER = generalSection.comment("Swimming speed multiplier, horizontal and vertical").define("water_movement_speed_modifier", 1.0D, 0.0D, 1024.0D);
         POISON_CAN_KILL = generalSection.comment("Pison can kill").define("poison_can_kill", true);
-        SEARCH_BLOCK_BREAK = generalSection.comment("Blocks and BlockTags that mobs try to find to break").defineList("search_block_break", List.of(
+        BLOCKS_TO_BREAK = generalSection.comment("Blocks and BlockTags that mobs search for and attempt to break").defineList("blocks_to_break", List.of(
                 "minecraft:chest", "minecraft:barrel", "minecraft:wall_torch", "minecraft:torch", "minecraft:soul_torch", "minecraft:soul_wall_torch",
                         "minecraft:redstone_torch", "minecraft:redstone_wall_torch", "minecraft:redstone_lamp",
                         "minecraft:campfire", "minecraft:soul_campfire", "minecraft:lantern", "minecraft:soul_lantern", "minecraft:beacon",
@@ -75,6 +76,7 @@ public class NaturesBetrayalConfig {
 
         ConfigSpec.Builder.Section skeletonSection = builder.push("Skeleton");
         SKELETON_MELEE_WEAPON = skeletonSection.comment("Distance in blocks at which skeletons put away the bow and fight with a melee weapon").define("melee_weapon", 3.5D, 0.0D, MAX_DISTANCE);
+        SKELETON_SLIDING_FIX = skeletonSection.comment("If true, fixes skeletons continuing to slide after losing their target").define("skeleton_sliding_fix", true);
         skeletonSection.pop();
 
 

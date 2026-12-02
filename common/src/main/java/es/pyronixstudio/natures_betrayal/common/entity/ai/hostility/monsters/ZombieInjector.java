@@ -7,8 +7,6 @@ import es.pyronixstudio.natures_betrayal.common.entity.goals.BreakBlocksGoal;
 import es.pyronixstudio.natures_betrayal.common.entity.goals.BridgeGoal;
 import es.pyronixstudio.natures_betrayal.common.entity.goals.MobBreakGoal;
 import es.pyronixstudio.natures_betrayal.common.util.RegistryUtil;
-import net.minecraft.tags.BlockTags;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.PathfinderMob;
@@ -18,7 +16,6 @@ import net.minecraft.world.entity.ai.goal.WrappedGoal;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -47,7 +44,7 @@ public class ZombieInjector implements IClassTypeInjector {
 
             goalSelector.addGoal(priority + 3, new PhantomRiderGoal(pf));
 
-            List<String> configBlocks = NaturesBetrayalConfig.SEARCH_BLOCK_BREAK.get();
+            List<String> configBlocks = NaturesBetrayalConfig.BLOCKS_TO_BREAK.get();
             List<Block> blocks = new ArrayList<>();
             RegistryUtil.blocks(configBlocks, blocks);
             BreakBlocksGoal breakBlocksGoal = new BreakBlocksGoal(pf,1.0F, 9, 3, blocks);

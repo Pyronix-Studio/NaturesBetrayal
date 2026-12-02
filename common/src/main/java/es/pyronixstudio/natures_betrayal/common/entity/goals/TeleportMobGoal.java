@@ -3,7 +3,6 @@ package es.pyronixstudio.natures_betrayal.common.entity.goals;
 import es.pyronixstudio.natures_betrayal.common.util.BlockUtils;
 import es.pyronixstudio.util.util.RandomUtil;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;

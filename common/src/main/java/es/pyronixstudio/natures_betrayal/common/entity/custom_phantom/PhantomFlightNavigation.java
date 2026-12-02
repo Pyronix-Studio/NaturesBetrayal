@@ -2,8 +2,8 @@ package es.pyronixstudio.natures_betrayal.common.entity.custom_phantom;
 
 import es.pyronixstudio.natures_betrayal.common.util.BlockUtils;
 import net.minecraft.core.BlockPos;
-import net.minecraft.util.Mth;
 import net.minecraft.network.protocol.game.DebugPackets;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.level.ClipContext;
