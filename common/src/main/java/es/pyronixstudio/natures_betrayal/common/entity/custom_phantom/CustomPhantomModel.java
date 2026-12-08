@@ -34,7 +34,7 @@ public class CustomPhantomModel<T extends CustomPhantom> extends HierarchicalMod
         this.rightWingTip   = this.rightWingBase.getChild("right_wing_tip");
     }
 
-    public static LayerDefinition createBodyLayer() {
+    public static LayerDefinition createBaodyLayer() {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
         PartDefinition body = root.addOrReplaceChild("body",

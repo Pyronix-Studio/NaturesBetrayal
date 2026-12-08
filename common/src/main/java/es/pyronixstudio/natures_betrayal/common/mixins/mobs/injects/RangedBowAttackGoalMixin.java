@@ -37,6 +37,10 @@ public abstract class RangedBowAttackGoalMixin{
     private void naturesbetrayal$canUse(CallbackInfoReturnable<Boolean> cir){
         LivingEntity target = naturesbetrayal$mob.getTarget();
         if(target == null)return;
+        if(!naturesbetrayal$mob.hasLineOfSight(target)){
+            cir.setReturnValue(false);
+            return;
+        }
         //Distance to disable de ranged Attack because enter in conflic with bridge goal distance activation
         if(naturesbetrayal$mob.distanceToSqr(target) > 20 * 20){
             cir.setReturnValue(false);

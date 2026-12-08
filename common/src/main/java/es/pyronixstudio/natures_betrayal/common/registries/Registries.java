@@ -6,6 +6,7 @@ public class Registries {
     public static EntityAttributeRegistry ENTITY_ATTRIBUTES;
     public static EntityRendererRegistry ENTITY_RENDERER;
     public static KeysRegistry KEYS;
+    public static LayerDefinitionRegistry LAYER_DEFINITION;
 
     private boolean loaded = false;
 
@@ -17,6 +18,7 @@ public class Registries {
         ENTITY_TYPES = new EntityTypeRegistry();
         ENTITY_ATTRIBUTES = new EntityAttributeRegistry();
         KEYS = new KeysRegistry();
+        LAYER_DEFINITION = new LayerDefinitionRegistry();
         loaded = true;
     }
 

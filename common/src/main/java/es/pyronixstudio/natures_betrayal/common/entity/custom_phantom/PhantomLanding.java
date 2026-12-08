@@ -12,8 +12,7 @@ import org.jetbrains.annotations.Nullable;
 
 public final class PhantomLanding {
 
-    private PhantomLanding() {
-    }
+    private PhantomLanding() {}
 
     public static boolean fits(Level level, Entity passenger, BlockPos stand) {
         if (!BlockUtils.isSolid(level, stand.below())) {

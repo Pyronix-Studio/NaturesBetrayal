@@ -18,4 +18,9 @@ public class RegistriesForgeClient {
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         Registries.ENTITY_RENDERER.forEachEntity(event::registerEntityRenderer);
     }
+
+    @SubscribeEvent
+    public static void registerRenderers(EntityRenderersEvent.RegisterLayerDefinitions event) {
+        Registries.LAYER_DEFINITION.forEachLayer(event::registerLayerDefinition);
+    }
 }

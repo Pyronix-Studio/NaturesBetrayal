@@ -1,6 +1,7 @@
 package es.pyronixstudio.natures_betrayal.common.registries;
 
 import es.pyronixstudio.natures_betrayal.common.entity.custom_phantom.CustomPhantomRenderer;
+import es.pyronixstudio.natures_betrayal.common.entity.hugged_skeleton.HuggedSkeletonRenderer;
 import es.pyronixstudio.natures_betrayal.common.registries.DeferredRegistry.RegistryObject;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.world.entity.Entity;
@@ -20,6 +21,7 @@ public class EntityRendererRegistry {
 
     public EntityRendererRegistry() {
         register(Registries.ENTITY_TYPES.CUSTOM_PHANTOM, CustomPhantomRenderer::new);
+        register(Registries.ENTITY_TYPES.HUGGED_SKELETON, HuggedSkeletonRenderer::new);
     }
 
     public <T extends Entity> void register(RegistryObject<EntityType.Builder<T>, EntityType<T>> entityType, EntityRendererProvider<T> renderer) {

@@ -3,6 +3,7 @@ package es.pyronixstudio.natures_betrayal.common.entity.custom_phantom;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import es.pyronixstudio.natures_betrayal.common.NaturesBetrayal;
+import es.pyronixstudio.natures_betrayal.common.registries.Registries;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
@@ -14,7 +15,7 @@ public class CustomPhantomRenderer extends MobRenderer<CustomPhantom, CustomPhan
             NaturesBetrayal.resource("textures/entity/custom_phantom/phantom.png");
 
     public CustomPhantomRenderer(EntityRendererProvider.Context ctx) {
-        super(ctx, new CustomPhantomModel<>(ctx.bakeLayer(ModelLayers.PHANTOM)), 0.75F);
+        super(ctx, new CustomPhantomModel<>(ctx.bakeLayer(Registries.LAYER_DEFINITION.CUSTOM_PHATOM.get())), 0.75F);
         this.addLayer(new CustomPhantomEyesLayer<>(this));
     }
 
