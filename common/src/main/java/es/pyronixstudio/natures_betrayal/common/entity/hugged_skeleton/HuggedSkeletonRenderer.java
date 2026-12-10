@@ -12,7 +12,7 @@ public class HuggedSkeletonRenderer extends MobRenderer<HuggedSkeleton, HuggedSk
     private static final ResourceLocation LOCATION = NaturesBetrayal.resource("textures/entity/hugged_skeleton/hugged_skeleton.png");
 
     public HuggedSkeletonRenderer(EntityRendererProvider.Context ctx) {
-        super(ctx, new HuggedSkeletonModel<>(ctx.bakeLayer(Registries.LAYER_DEFINITION.HUGGED_SKELETON.get())), 0.75F);
+        super(ctx, new HuggedSkeletonModel<>(ctx.bakeLayer(Registries.LAYER_DEFINITION.HUGGED_SKELETON)), 0.75F);
     }
 
     @Override

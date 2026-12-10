@@ -19,7 +19,6 @@ public class NaturesBetrayal {
 
     private static NaturesBetrayal INSTANCE;
     private IModLoader iModLoader;
-    private final Registries registries = new Registries();
 
 
     public static void initialize(IModLoader iModLoader){
@@ -33,13 +32,13 @@ public class NaturesBetrayal {
 
 
     public static void onFinishPreInitialization() {
-        new NaturesBetrayalConfig(resolveConfigPath());
-        INSTANCE.registries.load();
+        NaturesBetrayalConfig.load(resolveConfigPath());
+        Registries.load();
         Events.start();
     }
 
-    public static void onFinishPreInitializationClient(){
-        INSTANCE.registries.loadClientRegistries();
+    public static void onFinishPreInitializationClient() {
+        Registries.loadClientRegistries();
     }
 
     private static Path resolveConfigPath(){

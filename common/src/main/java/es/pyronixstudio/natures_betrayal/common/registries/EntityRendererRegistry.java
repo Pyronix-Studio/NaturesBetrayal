@@ -2,36 +2,31 @@ package es.pyronixstudio.natures_betrayal.common.registries;
 
 import es.pyronixstudio.natures_betrayal.common.entity.custom_phantom.CustomPhantomRenderer;
 import es.pyronixstudio.natures_betrayal.common.entity.hugged_skeleton.HuggedSkeletonRenderer;
-import es.pyronixstudio.natures_betrayal.common.registries.DeferredRegistry.RegistryObject;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.function.BiConsumer;
 
+public final class EntityRendererRegistry {
 
-public class EntityRendererRegistry {
-
-    private record RendererEntry<T extends Entity>(RegistryObject<EntityType.Builder<T>, EntityType<T>> entityType, EntityRendererProvider<T> renderer) {
-    }
-
-    private final List<RendererEntry<?>> entries = new ArrayList<>();
+    public final DeferredRegistry<EntityRendererProvider<?>> REGISTRY = new DeferredRegistry<>();
 
     public EntityRendererRegistry() {
-        register(Registries.ENTITY_TYPES.CUSTOM_PHANTOM, CustomPhantomRenderer::new);
-        register(Registries.ENTITY_TYPES.HUGGED_SKELETON, HuggedSkeletonRenderer::new);
+        register("custom_phantom", CustomPhantomRenderer::new);
+        register("hugged_skeleton", HuggedSkeletonRenderer::new);
     }
 
-    public <T extends Entity> void register(RegistryObject<EntityType.Builder<T>, EntityType<T>> entityType, EntityRendererProvider<T> renderer) {
-        entries.add(new RendererEntry<>(entityType, renderer));
+    private <T extends Entity> void register(String name, EntityRendererProvider<T> renderer) {
+        REGISTRY.register(name, () -> renderer);
     }
 
+    @SuppressWarnings("unchecked")
     public <T extends Entity> void forEachEntity(BiConsumer<EntityType<T>, EntityRendererProvider<T>> consumer) {
-        for (RendererEntry<?> entry : entries) {
-            @SuppressWarnings("unchecked") RendererEntry<T> typed = (RendererEntry<T>) entry;
-            consumer.accept(typed.entityType().get(), typed.renderer());
-        }
+        REGISTRY.forEach((name, registryObject) -> {
+            EntityType<T> type = (EntityType<T>) Registries.ENTITY_TYPES.REGISTRY.get(name).get();
+            EntityRendererProvider<T> renderer = (EntityRendererProvider<T>) registryObject.create();
+            consumer.accept(type, renderer);
+        });
     }
 }

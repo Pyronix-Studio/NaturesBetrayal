@@ -15,7 +15,7 @@ public class CustomPhantomRenderer extends MobRenderer<CustomPhantom, CustomPhan
             NaturesBetrayal.resource("textures/entity/custom_phantom/phantom.png");
 
     public CustomPhantomRenderer(EntityRendererProvider.Context ctx) {
-        super(ctx, new CustomPhantomModel<>(ctx.bakeLayer(Registries.LAYER_DEFINITION.CUSTOM_PHATOM.get())), 0.75F);
+        super(ctx, new CustomPhantomModel<>(ctx.bakeLayer(Registries.LAYER_DEFINITION.CUSTOM_PHATOM)), 0.75F);
         this.addLayer(new CustomPhantomEyesLayer<>(this));
     }
 

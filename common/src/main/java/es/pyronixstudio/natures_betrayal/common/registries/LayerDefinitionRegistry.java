@@ -9,20 +9,23 @@ import net.minecraft.client.model.geom.builders.LayerDefinition;
 import java.util.function.BiConsumer;
 import java.util.function.Supplier;
 
-public class LayerDefinitionRegistry extends DeferredRegistry<Supplier<LayerDefinition>, ModelLayerLocation> {
+public final class LayerDefinitionRegistry {
 
-    public final RegistryObject<Supplier<LayerDefinition>, ModelLayerLocation> CUSTOM_PHATOM = registerLayer("custom_phatom", CustomPhantomModel::createBaodyLayer);
-    public final RegistryObject<Supplier<LayerDefinition>, ModelLayerLocation> HUGGED_SKELETON = registerLayer("hugged_skeleton", HuggedSkeletonModel::createBodyLayer);
+    public final DeferredRegistry<LayerDefinition> REGISTRY = new DeferredRegistry<>();
 
-    public RegistryObject<Supplier<LayerDefinition>, ModelLayerLocation> registerLayer(String name, Supplier<LayerDefinition> definition) {
-        RegistryObject<Supplier<LayerDefinition>, ModelLayerLocation> object = register(name, () -> definition);
+    public final ModelLayerLocation CUSTOM_PHATOM = location("custom_phatom");
+    public final ModelLayerLocation HUGGED_SKELETON = location("hugged_skeleton");
 
-        object.setRegistered(new ModelLayerLocation(NaturesBetrayal.resource(name), "main"));
-
-        return object;
+    public LayerDefinitionRegistry() {
+        REGISTRY.register("custom_phatom", CustomPhantomModel::createBaodyLayer);
+        REGISTRY.register("hugged_skeleton", HuggedSkeletonModel::createBodyLayer);
     }
 
-    public void forEachLayer(BiConsumer<ModelLayerLocation, Supplier<LayerDefinition>> consumer) {
-        forEach((name, entry) -> consumer.accept(entry.get(), entry.create()));
+    public void forEach(BiConsumer<ModelLayerLocation, Supplier<LayerDefinition>> consumer) {
+        REGISTRY.forEach((name, registryObject) -> consumer.accept(location(name), registryObject::create));
+    }
+
+    private static ModelLayerLocation location(String name) {
+        return new ModelLayerLocation(NaturesBetrayal.resource(name), "main");
     }
 }

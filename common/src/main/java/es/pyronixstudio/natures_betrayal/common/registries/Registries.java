@@ -1,6 +1,6 @@
 package es.pyronixstudio.natures_betrayal.common.registries;
 
-public class Registries {
+public final class Registries {
 
     public static EntityTypeRegistry ENTITY_TYPES;
     public static EntityAttributeRegistry ENTITY_ATTRIBUTES;
@@ -8,21 +8,22 @@ public class Registries {
     public static KeysRegistry KEYS;
     public static LayerDefinitionRegistry LAYER_DEFINITION;
 
-    private boolean loaded = false;
+    private static boolean loaded;
 
-    public Registries() {
+    private Registries() {
     }
 
-    public void load() {
+    public static void load() {
         if (loaded) return;
         ENTITY_TYPES = new EntityTypeRegistry();
         ENTITY_ATTRIBUTES = new EntityAttributeRegistry();
         KEYS = new KeysRegistry();
-        LAYER_DEFINITION = new LayerDefinitionRegistry();
         loaded = true;
     }
 
-    public void loadClientRegistries(){
+    public static void loadClientRegistries() {
+        if (ENTITY_RENDERER != null) return;
+        LAYER_DEFINITION = new LayerDefinitionRegistry();
         ENTITY_RENDERER = new EntityRendererRegistry();
     }
 }

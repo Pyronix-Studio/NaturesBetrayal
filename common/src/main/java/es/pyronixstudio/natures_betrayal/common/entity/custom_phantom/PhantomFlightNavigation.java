@@ -16,6 +16,7 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -50,7 +51,10 @@ public class PhantomFlightNavigation extends PathNavigation {
     }
 
     public Path pathTo(Set<BlockPos> targets) {
-        return this.createPath(targets, 8, false, 0, SEARCH_RANGE);
+        if (this.getTargetPos() == null) {
+            this.path = null;
+        }
+        return this.createPath(new HashSet<>(targets), 8, false, 0, SEARCH_RANGE);
     }
 
     public Path directPath(BlockPos waypoint) {

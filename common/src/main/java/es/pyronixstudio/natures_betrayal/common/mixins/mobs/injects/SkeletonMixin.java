@@ -1,6 +1,7 @@
 package es.pyronixstudio.natures_betrayal.common.mixins.mobs.injects;
 
 import es.pyronixstudio.natures_betrayal.common.config.NaturesBetrayalConfig;
+import es.pyronixstudio.natures_betrayal.common.entity.ai.EnumToolActivated;
 import es.pyronixstudio.natures_betrayal.common.registries.Registries;
 import es.pyronixstudio.natures_betrayal.common.util.EnchantUtil;
 import net.minecraft.nbt.CompoundTag;
@@ -24,11 +25,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(AbstractSkeleton.class)
 public abstract class SkeletonMixin extends Monster {
 
-    public enum EnumToolActivated{
-        RANGED, MELEE, TOOL;
-        public static final EnumToolActivated[] VALUES = values();
 
-    }
 
     @Unique
     private ItemStack naturesBetrayal$rangedWeapon = ItemStack.EMPTY;

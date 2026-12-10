@@ -8,11 +8,11 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
 @Mod.EventBusSubscriber(modid = NaturesBetrayal.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
-public class RegistriesForgeClient {
+public final class RegistriesForgeClient {
 
-   static {
-       NaturesBetrayal.onFinishPreInitializationClient();
-   }
+    static {
+        NaturesBetrayal.onFinishPreInitializationClient();
+    }
 
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
@@ -20,7 +20,10 @@ public class RegistriesForgeClient {
     }
 
     @SubscribeEvent
-    public static void registerRenderers(EntityRenderersEvent.RegisterLayerDefinitions event) {
-        Registries.LAYER_DEFINITION.forEachLayer(event::registerLayerDefinition);
+    public static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
+        Registries.LAYER_DEFINITION.forEach(event::registerLayerDefinition);
+    }
+
+    private RegistriesForgeClient() {
     }
 }

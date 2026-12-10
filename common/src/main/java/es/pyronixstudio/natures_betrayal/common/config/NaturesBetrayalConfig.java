@@ -5,7 +5,7 @@ import es.pyronixstudio.natures_betrayal.common.entity.ai.hostility.EnumAttackMo
 import java.nio.file.Path;
 import java.util.List;
 
-public class NaturesBetrayalConfig {
+public final class NaturesBetrayalConfig {
 
     private static final int MAX_FOLLOW_RANGE = 2048;
     private static final double MAX_DISTANCE = Integer.MAX_VALUE;
@@ -32,7 +32,7 @@ public class NaturesBetrayalConfig {
     public static ConfigSpec.Entry<Double> GHAST_SHOOT_RANGE;
     public static ConfigSpec.Entry<Double> GHAST_VERTICAL_RANGE;
 
-    public NaturesBetrayalConfig(Path path){
+    public static void load(Path path){
         ConfigSpec.Builder builder = new ConfigSpec.Builder(path);
 
         ConfigSpec.Builder.Section playerSection = builder.push("Player");
@@ -49,20 +49,20 @@ public class NaturesBetrayalConfig {
         POISON_CAN_KILL = generalSection.comment("Pison can kill").define("poison_can_kill", true);
         BLOCKS_TO_BREAK = generalSection.comment("Blocks and BlockTags that mobs search for and attempt to break").defineList("blocks_to_break", List.of(
                 "minecraft:chest", "minecraft:barrel", "minecraft:wall_torch", "minecraft:torch", "minecraft:soul_torch", "minecraft:soul_wall_torch",
-                        "minecraft:redstone_torch", "minecraft:redstone_wall_torch", "minecraft:redstone_lamp",
-                        "minecraft:campfire", "minecraft:soul_campfire", "minecraft:lantern", "minecraft:soul_lantern", "minecraft:beacon",
-                        "minecraft:cauldron", "minecraft:enchanting_table", "minecraft:hopper", "minecraft:piston", "minecraft:sticky_piston",
-                        "minecraft:dropper", "minecraft:dispenser", "minecraft:crafter", "minecraft:trapped_chest", "minecraft:observer",
-                        "minecraft:brewing_stand", "minecraft:crafting_table", "minecraft:stonecutter", "minecraft:cartography_table",
-                        "minecraft:fletching_table", "minecraft:smithing_table", "minecraft:grindstone", "minecraft:loom", "minecraft:furnace",
-                        "minecraft:smoker", "minecraft:blast_furnace", "minecraft:composter", "minecraft:note_block", "minecraft:jukebox",
-                        "minecraft:conduit", "minecraft:lodestone", "minecraft:bookshelf", "minecraft:chiseled_bookshelf", "minecraft:lectern",
-                        "minecraft:respawn_anchor", "minecraft:end_rod",
-                        "minecraft:copper_bulb", "minecraft:exposed_copper_bulb", "minecraft:oxidized_copper_bulb",
-                        "minecraft:waxed_copper_bulb", "minecraft:waxed_exposed_copper_bulb", "minecraft:waxed_oxidized_copper_bulb",
-                        "minecraft:weathered_copper_bulb", "minecraft:waxed_weathered_copper_bulb",
-                        "minecraft:piston_head",
-                        "#minecraft:beds", "#minecraft:candles", "#minecraft:shulker_boxes", "#minecraft:anvil", "#minecraft:rails"));
+                "minecraft:redstone_torch", "minecraft:redstone_wall_torch", "minecraft:redstone_lamp",
+                "minecraft:campfire", "minecraft:soul_campfire", "minecraft:lantern", "minecraft:soul_lantern", "minecraft:beacon",
+                "minecraft:cauldron", "minecraft:enchanting_table", "minecraft:hopper", "minecraft:piston", "minecraft:sticky_piston",
+                "minecraft:dropper", "minecraft:dispenser", "minecraft:crafter", "minecraft:trapped_chest", "minecraft:observer",
+                "minecraft:brewing_stand", "minecraft:crafting_table", "minecraft:stonecutter", "minecraft:cartography_table",
+                "minecraft:fletching_table", "minecraft:smithing_table", "minecraft:grindstone", "minecraft:loom", "minecraft:furnace",
+                "minecraft:smoker", "minecraft:blast_furnace", "minecraft:composter", "minecraft:note_block", "minecraft:jukebox",
+                "minecraft:conduit", "minecraft:lodestone", "minecraft:bookshelf", "minecraft:chiseled_bookshelf", "minecraft:lectern",
+                "minecraft:respawn_anchor", "minecraft:end_rod",
+                "minecraft:copper_bulb", "minecraft:exposed_copper_bulb", "minecraft:oxidized_copper_bulb",
+                "minecraft:waxed_copper_bulb", "minecraft:waxed_exposed_copper_bulb", "minecraft:waxed_oxidized_copper_bulb",
+                "minecraft:weathered_copper_bulb", "minecraft:waxed_weathered_copper_bulb",
+                "minecraft:piston_head",
+                "#minecraft:beds", "#minecraft:candles", "#minecraft:shulker_boxes", "#minecraft:anvil", "#minecraft:rails"));
         generalSection.pop();
 
         ConfigSpec.Builder.Section spiderSection = builder.push("Spider");
@@ -92,7 +92,5 @@ public class NaturesBetrayalConfig {
 
         builder.build().load();
     }
-
-
 
 }
