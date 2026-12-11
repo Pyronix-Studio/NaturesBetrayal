@@ -2,14 +2,33 @@ plugins {
     id 'net.neoforged.moddev'
 }
 
+evaluationDependsOn(':common')
+
 repositories {
     maven { url = 'https://maven.neoforged.net/releases' }
 }
 
-sourceSets.main.resources {
-    srcDir('src/generated/resources')
-    exclude("**/*.bbmodel")
-    exclude("src/generated/**/.cache")
+sourceSets {
+    main {
+        resources {
+            srcDir('src/generated/resources')
+            exclude("**/*.bbmodel")
+            exclude("src/generated/**/.cache")
+        }
+    }
+
+    client {
+        java {
+            srcDirs += project(':common').sourceSets.client.java.srcDirs
+        }
+
+        resources {
+            srcDirs += project(':common').sourceSets.client.resources.srcDirs
+        }
+
+        compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+        runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output
+    }
 }
 
 base {
@@ -19,9 +38,12 @@ base {
 neoForge {
     version = neo_version
 
+    addModdingDependenciesTo sourceSets.client
+
     mods {
         "${mod_id}" {
             sourceSet(sourceSets.main)
+            sourceSet(sourceSets.client)
             sourceSet(project(':common').sourceSets.main)
         }
     }
@@ -58,8 +80,6 @@ configurations {
 }
 
 dependencies {
-    implementation project(path: ':common', configuration: 'namedElements')
-
     jarJar(implementation("es.pyronixstudio:Util:$utilLib")) {
         version {
             strictly "[$utilLib]"
@@ -93,6 +113,10 @@ sourceSets.main.resources.srcDirs += project(':common').sourceSets.main.resource
 
 sourceSets.main.resources.srcDir generateModMetadata
 neoForge.ideSyncTask generateModMetadata
+
+tasks.named('jar', Jar) {
+    from sourceSets.client.output
+}
 
 tasks.register('copiarDedicao', Exec) {
     if (org.gradle.internal.os.OperatingSystem.current().isWindows()) {

@@ -37,10 +37,6 @@ public class NaturesBetrayal {
         Events.start();
     }
 
-    public static void onFinishPreInitializationClient() {
-        Registries.loadClientRegistries();
-    }
-
     private static Path resolveConfigPath(){
         Path modConfigFolder =  INSTANCE.iModLoader.getConfigBasePath().resolve(NaturesBetrayal.MOD_ID);
         File modConfigFolderFile = modConfigFolder.toFile();

@@ -3,6 +3,8 @@ plugins {
     id 'net.minecraftforge.jarjar'
 }
 
+evaluationDependsOn(':common')
+
 base {
     archivesName = "${mod_id}-forge"
 }
@@ -28,6 +30,19 @@ sourceSets {
         resources {
             srcDirs += project(':common').sourceSets.main.resources.srcDirs
         }
+    }
+
+    client {
+        java {
+            srcDirs += project(':common').sourceSets.client.java.srcDirs
+        }
+
+        resources {
+            srcDirs += project(':common').sourceSets.client.resources.srcDirs
+        }
+
+        compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+        runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output
     }
 }
 
@@ -56,6 +71,7 @@ minecraft {
             mods {
                 "${mod_id}" {
                     source sourceSets.main
+                    source sourceSets.client
                 }
             }
         }
@@ -96,6 +112,7 @@ tasks.named('jar', Jar) {
 
 jarJar.register() {
     archiveClassifier = null
+    from sourceSets.client.output
 }
 
 repositories {

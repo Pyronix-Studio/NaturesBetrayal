@@ -14,7 +14,7 @@
             "es.pyronixstudio.natures_betrayal.fabric.NaturesBetrayalFabric"
         ],
         "client": [
-            "es.pyronixstudio.natures_betrayal.fabric.NaturesBetrayalFabric"
+            "es.pyronixstudio.natures_betrayal.fabric.client.NaturesBetrayalFabricClient"
         ]
     },
     "mixins": [

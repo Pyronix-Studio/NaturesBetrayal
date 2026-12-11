@@ -5,13 +5,13 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.EyesLayer;
 
-public class CustomPhantomEyesLayer<T extends CustomPhantom> extends EyesLayer<T, CustomPhantomModel<T>> {
+public class CustomPhantomEyesLayer extends EyesLayer<CustomPhantom, CustomPhantomModel<CustomPhantom>> {
 
     private static final RenderType PHANTOM_EYES = RenderType.eyes(
            NaturesBetrayal.resource("textures/entity/custom_phantom/phantom_eyes.png")
     );
 
-    public CustomPhantomEyesLayer(RenderLayerParent<T, CustomPhantomModel<T>> renderLayerParent) {
+    public CustomPhantomEyesLayer(RenderLayerParent<CustomPhantom, CustomPhantomModel<CustomPhantom>> renderLayerParent) {
         super(renderLayerParent);
     }
 

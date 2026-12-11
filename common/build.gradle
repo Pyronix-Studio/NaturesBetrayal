@@ -11,6 +11,21 @@ repositories {
     }
 }
 
+loom {
+    splitEnvironmentSourceSets()
+
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+    }
+
+    runConfigs.configureEach {
+        ideConfigGenerated = false
+    }
+}
+
 dependencies {
     minecraft "com.mojang:minecraft:${minecraft_version}"
 
@@ -28,10 +43,4 @@ dependencies {
 
     compileOnly fileTree(dir: 'libs', include: ['*.jar'])
     implementation fileTree(dir: 'depend', include: ['*.jar'])
-}
-
-loom {
-    runConfigs.configureEach {
-        ideConfigGenerated = false
-    }
 }

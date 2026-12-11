@@ -2,12 +2,29 @@ plugins {
     id 'fabric-loom'
 }
 
+evaluationDependsOn(':common')
+
 repositories {
     maven { url = 'https://maven.fabricmc.net/' }
 }
 
 base {
     archivesName = "${mod_id}-fabric"
+}
+
+loom {
+    splitEnvironmentSourceSets()
+
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+    }
+
+    runConfigs.configureEach {
+        ideConfigGenerated = true
+    }
 }
 
 sourceSets {
@@ -19,11 +36,13 @@ sourceSets {
             srcDirs project(':common').sourceSets.main.resources.srcDirs
         }
     }
-}
-
-loom {
-    runConfigs.configureEach {
-        ideConfigGenerated = true
+    client {
+        java {
+            srcDirs project(':common').sourceSets.client.java.srcDirs
+        }
+        resources {
+            srcDirs project(':common').sourceSets.client.resources.srcDirs
+        }
     }
 }
 
@@ -33,7 +52,6 @@ dependencies {
     modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
 
-    implementation project(path: ':common', configuration: 'namedElements')
     implementation include("com.electronwill.night-config:toml:3.9.0")
     implementation include("com.electronwill.night-config:core:3.9.0")
 
