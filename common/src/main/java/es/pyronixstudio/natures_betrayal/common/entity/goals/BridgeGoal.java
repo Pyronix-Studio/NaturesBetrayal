@@ -1,7 +1,7 @@
 package es.pyronixstudio.natures_betrayal.common.entity.goals;
 
 import es.pyronixstudio.natures_betrayal.common.util.BlockUtils;
-import net.minecraft.core.BlockPos;
+import es.pyronixstudio.natures_betrayal.common.util.GoalPaths;import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;

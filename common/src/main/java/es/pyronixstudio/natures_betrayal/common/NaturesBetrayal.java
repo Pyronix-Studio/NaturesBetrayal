@@ -38,7 +38,7 @@ public class NaturesBetrayal {
     }
 
     private static Path resolveConfigPath(){
-        Path modConfigFolder =  INSTANCE.iModLoader.getConfigBasePath().resolve(NaturesBetrayal.MOD_ID);
+        Path modConfigFolder = INSTANCE.iModLoader.getConfigBasePath().resolve(NaturesBetrayal.MOD_ID);
         File modConfigFolderFile = modConfigFolder.toFile();
 
         if(!modConfigFolderFile.exists())

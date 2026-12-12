@@ -1,6 +1,6 @@
 package es.pyronixstudio.natures_betrayal.common.entity.goals;
 
-import net.minecraft.core.BlockPos;
+import es.pyronixstudio.natures_betrayal.common.util.GoalPaths;import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.Entity;

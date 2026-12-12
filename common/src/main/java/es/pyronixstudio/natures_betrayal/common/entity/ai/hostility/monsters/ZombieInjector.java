@@ -5,6 +5,7 @@ import es.pyronixstudio.natures_betrayal.common.entity.ai.IClassTypeInjector;
 import es.pyronixstudio.natures_betrayal.common.entity.custom_phantom.PhantomRiderGoal;
 import es.pyronixstudio.natures_betrayal.common.entity.goals.BreakBlocksGoal;
 import es.pyronixstudio.natures_betrayal.common.entity.goals.BridgeGoal;
+import es.pyronixstudio.natures_betrayal.common.entity.goals.LaunchTntGoal;
 import es.pyronixstudio.natures_betrayal.common.entity.goals.MobBreakGoal;
 import es.pyronixstudio.natures_betrayal.common.util.RegistryUtil;
 import net.minecraft.world.entity.EntityType;
@@ -39,6 +40,7 @@ public class ZombieInjector implements IClassTypeInjector {
             int priority =  zombieAttack.getPriority();
 
             goalSelector.addGoal(priority, new MobBreakGoal(pf));
+            goalSelector.addGoal(priority, new LaunchTntGoal(pf));
             goalSelector.addGoal(priority + 1, new BridgeGoal(pf));
             goalSelector.addGoal(priority + 2, zombieAttack.getGoal());
 

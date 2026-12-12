@@ -10,7 +10,7 @@ import net.minecraftforge.fml.common.Mod;
 @Mod.EventBusSubscriber(modid = NaturesBetrayal.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class RegistriesForgeClient {
 
-    static {
+    private RegistriesForgeClient() {
         ClientRegistries.load();
     }
 
@@ -24,6 +24,5 @@ public final class RegistriesForgeClient {
         ClientRegistries.LAYER_DEFINITION.forEach(event::registerLayerDefinition);
     }
 
-    private RegistriesForgeClient() {
-    }
+
 }

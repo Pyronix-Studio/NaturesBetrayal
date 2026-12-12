@@ -2,8 +2,11 @@ package es.pyronixstudio.natures_betrayal.common.entity.hugged_skeleton;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.minecraft.client.model.AnimationUtils;
-import net.minecraft.client.model.EntityModel;
+import net.minecraft.client.animation.AnimationChannel;
+import net.minecraft.client.animation.AnimationDefinition;
+import net.minecraft.client.animation.Keyframe;
+import net.minecraft.client.animation.KeyframeAnimations;
+import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.CubeDeformation;
@@ -11,12 +14,12 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
-import net.minecraft.util.Mth;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import org.jetbrains.annotations.NotNull;
 
-public class HuggedSkeletonModel <T extends HuggedSkeleton> extends EntityModel<T> {
+public class HuggedSkeletonModel <T extends HuggedSkeleton> extends HierarchicalModel<T> {
 
+    private final ModelPart root;
     private final ModelPart head;
     private final ModelPart headwear;
     private final ModelPart body;
@@ -26,7 +29,35 @@ public class HuggedSkeletonModel <T extends HuggedSkeleton> extends EntityModel<
     private final ModelPart right_leg;
     private final ModelPart bb_main;
 
+    public static final AnimationDefinition WALK = AnimationDefinition.Builder.withLength(2.0F).looping()
+            .addAnimation("left_arm", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+                    new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.LINEAR),
+                    new Keyframe(0.5F, KeyframeAnimations.degreeVec(25.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.LINEAR),
+                    new Keyframe(1.5F, KeyframeAnimations.degreeVec(-25.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.LINEAR),
+                    new Keyframe(2.0F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.LINEAR)
+            ))
+            .addAnimation("right_arm", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+                    new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.LINEAR),
+                    new Keyframe(0.5F, KeyframeAnimations.degreeVec(-25.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.LINEAR),
+                    new Keyframe(1.5F, KeyframeAnimations.degreeVec(25.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.LINEAR),
+                    new Keyframe(2.0F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.LINEAR)
+            ))
+            .addAnimation("left_leg", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+                    new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.LINEAR),
+                    new Keyframe(0.5F, KeyframeAnimations.degreeVec(-30.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.LINEAR),
+                    new Keyframe(1.5F, KeyframeAnimations.degreeVec(30.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.LINEAR),
+                    new Keyframe(2.0F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.LINEAR)
+            ))
+            .addAnimation("right_leg", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+                    new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.LINEAR),
+                    new Keyframe(0.5F, KeyframeAnimations.degreeVec(30.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.LINEAR),
+                    new Keyframe(1.5F, KeyframeAnimations.degreeVec(-30.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.LINEAR),
+                    new Keyframe(2.0F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.LINEAR)
+            ))
+            .build();
+
     public HuggedSkeletonModel(ModelPart root) {
+        this.root = root;
         this.head = root.getChild("head");
         this.headwear = root.getChild("headwear");
         this.body = root.getChild("body");
@@ -35,6 +66,11 @@ public class HuggedSkeletonModel <T extends HuggedSkeleton> extends EntityModel<
         this.left_leg = root.getChild("left_leg");
         this.right_leg = root.getChild("right_leg");
         this.bb_main = root.getChild("bb_main");
+    }
+
+    @Override
+    public @NotNull ModelPart root() {
+        return this.root;
     }
 
     public static LayerDefinition createBodyLayer() {
@@ -62,20 +98,10 @@ public class HuggedSkeletonModel <T extends HuggedSkeleton> extends EntityModel<
 
     @Override
     public void setupAnim(T entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
-        ItemStack itemStack = entity.getMainHandItem();
-        if (entity.isAggressive() && (itemStack.isEmpty() || !itemStack.is(Items.BOW))) {
-            float f = Mth.sin(this.attackTime * (float) Math.PI);
-            float g = Mth.sin((1.0F - (1.0F - this.attackTime) * (1.0F - this.attackTime)) * (float) Math.PI);
-            this.right_arm.zRot = 0.0F;
-            this.left_arm.zRot = 0.0F;
-            this.right_arm.yRot = -(0.1F - f * 0.6F);
-            this.left_arm.yRot = 0.1F - f * 0.6F;
-            this.right_arm.xRot = (float) (-Math.PI / 2);
-            this.left_arm.xRot = (float) (-Math.PI / 2);
-            this.right_arm.xRot -= f * 1.2F - g * 0.4F;
-            this.left_arm.xRot -= f * 1.2F - g * 0.4F;
-            AnimationUtils.bobArms(this.right_arm, this.left_arm, ageInTicks);
-        }
+        this.root().getAllParts().forEach(ModelPart::resetPose);
+        float walkSpeed = (float) entity.getAttributeValue(Attributes.MOVEMENT_SPEED) * 4.0F; // factor a ojo
+        this.animate(entity.walkAnimationState, WALK, ageInTicks, walkSpeed);
+
     }
 
     @Override

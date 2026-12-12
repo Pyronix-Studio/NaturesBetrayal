@@ -1,6 +1,7 @@
 package es.pyronixstudio.natures_betrayal.common.entity.ai.hostility.monsters;
 
 import es.pyronixstudio.natures_betrayal.common.entity.ai.IClassTypeInjector;
+import es.pyronixstudio.natures_betrayal.common.entity.goals.LaunchTntGoal;
 import es.pyronixstudio.natures_betrayal.common.entity.goals.TeleportMobGoal;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;

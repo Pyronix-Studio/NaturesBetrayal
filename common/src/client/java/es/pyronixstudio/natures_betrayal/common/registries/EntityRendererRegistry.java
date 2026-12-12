@@ -1,5 +1,6 @@
 package es.pyronixstudio.natures_betrayal.common.registries;
 
+import es.pyronixstudio.natures_betrayal.common.entity.ExplosiveArrowRenderer;
 import es.pyronixstudio.natures_betrayal.common.entity.custom_phantom.CustomPhantomRenderer;
 import es.pyronixstudio.natures_betrayal.common.entity.hugged_skeleton.HuggedSkeletonRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -15,6 +16,7 @@ public final class EntityRendererRegistry {
     public EntityRendererRegistry() {
         register("custom_phantom", CustomPhantomRenderer::new);
         register("hugged_skeleton", HuggedSkeletonRenderer::new);
+        register("explosive_arrow", ExplosiveArrowRenderer::new);
     }
 
     private <T extends Entity> void register(String name, EntityRendererProvider<T> renderer) {

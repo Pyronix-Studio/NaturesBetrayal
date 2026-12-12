@@ -1,10 +1,9 @@
 package es.pyronixstudio.natures_betrayal.common.entity.goals;
 
-import net.minecraft.core.BlockPos;
+import es.pyronixstudio.natures_betrayal.common.util.GoalPaths;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.monster.Creeper;
-import net.minecraft.world.level.pathfinder.Path;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.EnumSet;
@@ -56,19 +55,7 @@ public class SwellGoalNotLineSight extends Goal {
             return;
         }
 
-
-
-        Path path = this.creeper.getNavigation().getPath();
-        if (path == null || path.getEndNode() == null) {
-            return;
-        }
-        BlockPos end = path.getEndNode().asBlockPos();
-        double endDistance = this.creeper.distanceToSqr(
-                end.getX() + 0.5,
-                end.getY(),
-                end.getZ() + 0.5
-        );
-        if(endDistance < 2)
+        if(GoalPaths.isNearTheEndNodePath(creeper, 2))
             this.creeper.setSwellDir(1);
 
     }
