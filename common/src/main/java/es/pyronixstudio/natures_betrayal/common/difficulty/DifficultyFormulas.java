@@ -1,68 +1,65 @@
 package es.pyronixstudio.natures_betrayal.common.difficulty;
 
-import com.ezylang.evalex.BaseException;
-import com.ezylang.evalex.Expression;
-import es.pyronixstudio.natures_betrayal.common.NaturesBetrayal;
 import es.pyronixstudio.natures_betrayal.common.config.ConfigSpec;
 import es.pyronixstudio.natures_betrayal.common.config.NaturesBetrayalConfig;
-
-import java.util.Map;
+import redempt.crunch.CompiledExpression;
+import redempt.crunch.Crunch;
+import redempt.crunch.functional.EvaluationEnvironment;
 
 public class DifficultyFormulas {
 
-    private final Expression maxHealthFormula;
-    private final Expression attackDamageFormula;
-    private final Expression armorFormula;
-    private final Expression knockbackFormula;
-    private final Expression movementEfficiencyFormula;
-    private final Expression safeFallDistanceFormula;
+    private static final String[] VAR_NAMES = {"base", "level", "timeMultiplier"};
+    private final CompiledExpression maxHealthFormula;
+    private final CompiledExpression attackDamageFormula;
+    private final CompiledExpression armorFormula;
+    private final CompiledExpression knockbackFormula;
+    private final CompiledExpression movementSpeedFormula;
+    private final CompiledExpression movementEfficiencyFormula;
+    private final CompiledExpression safeFallDistanceFormula;
 
 
     public DifficultyFormulas(){
-        this.maxHealthFormula = fromConfig(NaturesBetrayalConfig.MAX_HEALTH_FORMULA);
-        this.attackDamageFormula = fromConfig(NaturesBetrayalConfig.ATTACK_DAMAGE_FORMULA);
-        this.armorFormula = fromConfig(NaturesBetrayalConfig.ARMOR_FORMULA);
-        this.knockbackFormula = fromConfig(NaturesBetrayalConfig.KNOCKBACK_RESISTANCE_FORMULA);
-        this.movementEfficiencyFormula = fromConfig(NaturesBetrayalConfig.MOVEMENT_EFFICIENCY_FORMULA);
-        this.safeFallDistanceFormula = fromConfig(NaturesBetrayalConfig.SAFE_FALL_DISTANCE_FORMULA);
+        EvaluationEnvironment evaluationEnvironment = new EvaluationEnvironment();
+        evaluationEnvironment.setVariableNames(VAR_NAMES);
+        this.maxHealthFormula = fromConfig(NaturesBetrayalConfig.MAX_HEALTH_FORMULA, evaluationEnvironment);
+        this.attackDamageFormula = fromConfig(NaturesBetrayalConfig.ATTACK_DAMAGE_FORMULA, evaluationEnvironment);
+        this.armorFormula = fromConfig(NaturesBetrayalConfig.ARMOR_FORMULA, evaluationEnvironment);
+        this.knockbackFormula = fromConfig(NaturesBetrayalConfig.KNOCKBACK_RESISTANCE_FORMULA, evaluationEnvironment);
+        this.movementSpeedFormula = fromConfig(NaturesBetrayalConfig.MOVEMENT_SPEED_FORMULA, evaluationEnvironment);
+        this.movementEfficiencyFormula = fromConfig(NaturesBetrayalConfig.MOVEMENT_EFFICIENCY_FORMULA, evaluationEnvironment);
+        this.safeFallDistanceFormula = fromConfig(NaturesBetrayalConfig.SAFE_FALL_DISTANCE_FORMULA, evaluationEnvironment);
     }
 
-    public double maxHealth(double base, Map<String, ?> variables){
-        return calc(maxHealthFormula, base, variables);
+    public double maxHealth(double base, int level, long timeMultiplier){
+        return maxHealthFormula.evaluate(base, level, timeMultiplier);
     }
 
-    public double attackDamage(double base, Map<String, ?> variables){
-        return calc(attackDamageFormula,  base, variables);
+    public double attackDamage(double base, int level, long timeMultiplier){
+        return attackDamageFormula.evaluate(base, level, timeMultiplier);
     }
 
-    public double armor(double base, Map<String, ?> variables){
-        return calc(armorFormula,  base, variables);
+    public double armor(double base, int level, long timeMultiplier){
+        return armorFormula.evaluate(base, level, timeMultiplier);
     }
 
-    public double knockback(double base, Map<String, ?> variables){
-        return calc(knockbackFormula,  base, variables);
+    public double knockback(double base, int level, long timeMultiplier){
+        return knockbackFormula.evaluate(base, level, timeMultiplier);
     }
 
-    public double movementEfficiency(double base, Map<String, ?> variables){
-        return calc(movementEfficiencyFormula,  base, variables);
+    public double movementSpeed(double base, int level, long timeMultiplier){
+        return movementSpeedFormula.evaluate(base, level, timeMultiplier);
     }
 
-    public double safeFallDistance(double base, Map<String, ?> variables){
-        return calc(safeFallDistanceFormula,  base, variables);
+    public double movementEfficiency(double base, int level, long timeMultiplier){
+        return movementEfficiencyFormula.evaluate(base, level, timeMultiplier);
     }
 
-    private double calc(Expression expression, double base, Map<String, ?> variables){
-        try{
-            double result = expression.withValues(variables).with("base", base).evaluate().getNumberValue().doubleValue();
-            return Double.isFinite(result) ? result : Double.MAX_VALUE;
-        }catch (BaseException ex){
-            NaturesBetrayal.LOGGER.error("Error al parsear la operacion matematica", ex);
-        }
-        return 0.0D;
+    public double safeFallDistance(double base, int level, long timeMultiplier){
+        return safeFallDistanceFormula.evaluate(base, level, timeMultiplier);
     }
 
-    private Expression fromConfig(ConfigSpec.Entry<String> conf){
-        return new Expression(conf.get());
+    private CompiledExpression fromConfig(ConfigSpec.Entry<String> conf, EvaluationEnvironment evaluationEnvironment){
+        return Crunch.compileExpression(conf.get(), evaluationEnvironment);
     }
 
 }

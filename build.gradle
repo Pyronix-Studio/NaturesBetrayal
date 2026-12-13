@@ -26,6 +26,7 @@ subprojects {
             name = 'Pyronix'
             url = 'https://s3.pyronixstudio.es/maven'
         }
+        maven { url 'https://redempt.dev' }
     }
     if (project.name == 'common') {
         repositories.maven { url = 'https://maven.fabricmc.net/' }

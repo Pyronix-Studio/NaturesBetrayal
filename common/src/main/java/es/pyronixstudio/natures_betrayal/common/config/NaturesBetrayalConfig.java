@@ -28,6 +28,7 @@ public final class NaturesBetrayalConfig {
     public static ConfigSpec.Entry<String> ATTACK_DAMAGE_FORMULA;
     public static ConfigSpec.Entry<String> ARMOR_FORMULA;
     public static ConfigSpec.Entry<String> KNOCKBACK_RESISTANCE_FORMULA;
+    public static ConfigSpec.Entry<String> MOVEMENT_SPEED_FORMULA;
     public static ConfigSpec.Entry<String> MOVEMENT_EFFICIENCY_FORMULA;
     public static ConfigSpec.Entry<String> SAFE_FALL_DISTANCE_FORMULA;
 
@@ -81,11 +82,12 @@ public final class NaturesBetrayalConfig {
         TIME_INTERVAL = difficultySection.comment("Time in ticks when timeMultiplier increase").define("time_interval", 200);
         difficultySection.comment("Variables that can be used: base, level, timeMultiplier");
         MAX_HEALTH_FORMULA = difficultySection.define("max_health_formula", "base * (1.04 ^ level)");
-        ATTACK_DAMAGE_FORMULA = difficultySection.define("attack_damage_formula", "base * level");
-        ARMOR_FORMULA = difficultySection.define("armor_formula", "base * level");
-        KNOCKBACK_RESISTANCE_FORMULA = difficultySection.define("knockback_resistance_formula", "base * level");
-        MOVEMENT_EFFICIENCY_FORMULA = difficultySection.define("movement_efficiency_formula", "base * level");
-        SAFE_FALL_DISTANCE_FORMULA = difficultySection.define("safe_fall_distance_formula", "base * level");
+        ATTACK_DAMAGE_FORMULA = difficultySection.define("attack_damage_formula", "base * (1.02685 ^ level)");
+        ARMOR_FORMULA = difficultySection.define("armor_formula", "base * (1.01271 ^ level)");
+        KNOCKBACK_RESISTANCE_FORMULA = difficultySection.define("knockback_resistance_formula", "0.7 * (1.02^level - 1) / (1.02^200 - 1)");
+        MOVEMENT_SPEED_FORMULA  = difficultySection.define("movement_speed_formula", "base * (1.00521 ^ level)");
+        MOVEMENT_EFFICIENCY_FORMULA = difficultySection.define("movement_efficiency_formula", "0.8 * level / 200");
+        SAFE_FALL_DISTANCE_FORMULA = difficultySection.define("safe_fall_distance_formula", "base * (1.00953 ^ level)");
 
         difficultySection.pop();
 

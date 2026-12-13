@@ -87,14 +87,14 @@ dependencies {
         }
     }
 
-    jarJar(implementation("com.ezylang:EvalEx:$evalExLib")) {
+    jarJar(implementation("com.github.Redempt:Crunch:$crunchLib")) {
         version {
-            strictly "[$evalExLib]"
-            prefer "$evalExLib"
+            strictly "[$crunchLib]"
+            prefer "$crunchLib"
         }
     }
     additionalRuntimeClasspath "es.pyronixstudio:Util:${project.utilLib}"
-    additionalRuntimeClasspath "com.ezylang:EvalEx:${evalExLib}"
+    additionalRuntimeClasspath "com.github.Redempt:Crunch:${crunchLib}"
 
     compileOnly fileTree(dir: "${rootDir}/libs", include: ['*.jar'])
     implementation fileTree(dir: "${rootDir}/depend", include: ['*.jar'])
