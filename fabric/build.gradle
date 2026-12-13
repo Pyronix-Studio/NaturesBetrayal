@@ -56,6 +56,7 @@ dependencies {
     implementation include("com.electronwill.night-config:core:3.9.0")
 
     implementation include("es.pyronixstudio:Util:$utilLib")
+    implementation include("com.ezylang:EvalEx:${evalExLib}")
 
     compileOnly fileTree(dir: "${rootDir}/libs", include: ['*.jar'])
     implementation fileTree(dir: "${rootDir}/depend", include: ['*.jar'])

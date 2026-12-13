@@ -13,4 +13,5 @@ public final class BlockUtils {
         BlockState state = level.getBlockState(pos);
         return !state.canBeReplaced() && !state.getCollisionShape(level, pos).isEmpty();
     }
+
 }

@@ -122,6 +122,9 @@ dependencies {
     jarJar("es.pyronixstudio:Util:${utilLib}")
     implementation "es.pyronixstudio:Util:${project.utilLib}"
 
+    jarJar("com.ezylang:EvalEx:${evalExLib}")
+    implementation "com.ezylang:EvalEx:${evalExLib}"
+
     compileOnly fileTree(dir: "$rootDir/libs", include: ['*.jar'])
 
     implementation fileTree(dir: "$rootDir/depend", include: ['*.jar'])

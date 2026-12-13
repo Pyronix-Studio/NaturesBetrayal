@@ -1,5 +1,6 @@
 package es.pyronixstudio.natures_betrayal.common.events;
 
+import es.pyronixstudio.natures_betrayal.common.NaturesBetrayal;
 import es.pyronixstudio.natures_betrayal.common.config.NaturesBetrayalConfig;
 import es.pyronixstudio.util.events.EventListener;
 import es.pyronixstudio.util.events.Subscribe;
@@ -17,6 +18,11 @@ public class EntityEvents implements EventListener {
         player.displayClientMessage(Component.translatable("message.natures_betrayal.player.can_not_sleep").withStyle(ChatFormatting.RED), true);
         event.setBedSleepingProblem(Player.BedSleepingProblem.OTHER_PROBLEM);
 
+    }
+
+    @Subscribe
+    public void mobSpawnEvent(MobSpawnEvent event){
+        NaturesBetrayal.INSTANCE.difficultyManager.modifyAttributes(event.mob());
     }
 
 }

@@ -5,6 +5,7 @@
   "mixins": [
     "mobs.accessor.EndermanAccessor",
     "mobs.accessor.NearestAttackableTargetGoalAccessor",
+    "mobs.accessor.RangedAttributeAccessor",
     "mobs.accessor.TargetGoalAccessor",
     "mobs.injects.FishMixin",
     "mobs.injects.FishMoveControlMixin",

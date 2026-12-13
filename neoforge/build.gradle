@@ -86,7 +86,15 @@ dependencies {
             prefer "$utilLib"
         }
     }
+
+    jarJar(implementation("com.ezylang:EvalEx:$evalExLib")) {
+        version {
+            strictly "[$evalExLib]"
+            prefer "$evalExLib"
+        }
+    }
     additionalRuntimeClasspath "es.pyronixstudio:Util:${project.utilLib}"
+    additionalRuntimeClasspath "com.ezylang:EvalEx:${evalExLib}"
 
     compileOnly fileTree(dir: "${rootDir}/libs", include: ['*.jar'])
     implementation fileTree(dir: "${rootDir}/depend", include: ['*.jar'])

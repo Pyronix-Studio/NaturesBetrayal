@@ -21,6 +21,16 @@ public final class NaturesBetrayalConfig {
     public static ConfigSpec.Entry<Double> WATER_MOVEMENT_SPEED_MODIFIER;
     public static ConfigSpec.Entry<List<String>> BLOCKS_TO_BREAK;
 
+    public static ConfigSpec.Entry<Integer> LEVEL_DISTANCE_INTERVAL;
+    public static ConfigSpec.Entry<Integer> MAX_LEVEL_INTERVAL;
+    public static ConfigSpec.Entry<Integer> TIME_INTERVAL;
+    public static ConfigSpec.Entry<String> MAX_HEALTH_FORMULA;
+    public static ConfigSpec.Entry<String> ATTACK_DAMAGE_FORMULA;
+    public static ConfigSpec.Entry<String> ARMOR_FORMULA;
+    public static ConfigSpec.Entry<String> KNOCKBACK_RESISTANCE_FORMULA;
+    public static ConfigSpec.Entry<String> MOVEMENT_EFFICIENCY_FORMULA;
+    public static ConfigSpec.Entry<String> SAFE_FALL_DISTANCE_FORMULA;
+
     public static ConfigSpec.Entry<Boolean> SPIDER_ATTACK_ON_LIGHT;
 
     public static ConfigSpec.Entry<Boolean> CREEPER_NOT_LINE_SIGHT;
@@ -64,6 +74,20 @@ public final class NaturesBetrayalConfig {
                 "minecraft:piston_head",
                 "#minecraft:beds", "#minecraft:candles", "#minecraft:shulker_boxes", "#minecraft:anvil", "#minecraft:rails"));
         generalSection.pop();
+
+        ConfigSpec.Builder.Section difficultySection = builder.push("Difficulty");
+        LEVEL_DISTANCE_INTERVAL = difficultySection.comment("Distance in chunks to the dimension spawn").define("level_distance_interval", 2);
+        MAX_LEVEL_INTERVAL = difficultySection.comment("Max level").define("max_level_interval", 200);
+        TIME_INTERVAL = difficultySection.comment("Time in ticks when timeMultiplier increase").define("time_interval", 200);
+        difficultySection.comment("Variables that can be used: base, level, timeMultiplier");
+        MAX_HEALTH_FORMULA = difficultySection.define("max_health_formula", "base * (1.04 ^ level)");
+        ATTACK_DAMAGE_FORMULA = difficultySection.define("attack_damage_formula", "base * level");
+        ARMOR_FORMULA = difficultySection.define("armor_formula", "base * level");
+        KNOCKBACK_RESISTANCE_FORMULA = difficultySection.define("knockback_resistance_formula", "base * level");
+        MOVEMENT_EFFICIENCY_FORMULA = difficultySection.define("movement_efficiency_formula", "base * level");
+        SAFE_FALL_DISTANCE_FORMULA = difficultySection.define("safe_fall_distance_formula", "base * level");
+
+        difficultySection.pop();
 
         ConfigSpec.Builder.Section spiderSection = builder.push("Spider");
         SPIDER_ATTACK_ON_LIGHT = spiderSection.comment("If true, spiders stay hostile in well-lit areas (daylight, torches, etc.) instead of turning neutral").define("target_light", true);

@@ -2,6 +2,7 @@ package es.pyronixstudio.natures_betrayal.common;
 
 import com.mojang.logging.LogUtils;
 import es.pyronixstudio.natures_betrayal.common.config.NaturesBetrayalConfig;
+import es.pyronixstudio.natures_betrayal.common.difficulty.DifficultyManager;
 import es.pyronixstudio.natures_betrayal.common.events.Events;
 import es.pyronixstudio.natures_betrayal.common.registries.Registries;
 import es.pyronixstudio.util.events.EventHandler;
@@ -17,24 +18,28 @@ public class NaturesBetrayal {
     public static final String MOD_ID = "natures_betrayal";
     public static final EventHandler eventHandler = new EventHandler();
 
-    private static NaturesBetrayal INSTANCE;
-    private IModLoader iModLoader;
+    public static NaturesBetrayal INSTANCE;
+    private final IModLoader iModLoader;
+    public DifficultyManager difficultyManager;
 
 
     public static void initialize(IModLoader iModLoader){
         if(INSTANCE == null){
-            INSTANCE = new NaturesBetrayal();
+            INSTANCE = new NaturesBetrayal(iModLoader);
         }
-        INSTANCE.iModLoader = iModLoader;
     }
 
-    private NaturesBetrayal(){}
+    private NaturesBetrayal(IModLoader iModLoader){
+        this.iModLoader = iModLoader;
+    }
 
 
     public static void onFinishPreInitialization() {
         NaturesBetrayalConfig.load(resolveConfigPath());
         Registries.load();
         Events.start();
+        INSTANCE.difficultyManager = new DifficultyManager();
+
     }
 
     private static Path resolveConfigPath(){
