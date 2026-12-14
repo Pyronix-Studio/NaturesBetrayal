@@ -22,7 +22,7 @@ public final class NaturesBetrayalConfig {
     public static ConfigSpec.Entry<List<String>> BLOCKS_TO_BREAK;
 
     public static ConfigSpec.Entry<Integer> LEVEL_DISTANCE_INTERVAL;
-    public static ConfigSpec.Entry<Integer> MAX_LEVEL_INTERVAL;
+    public static ConfigSpec.Entry<Integer> MAX_LEVEL;
     public static ConfigSpec.Entry<Integer> TIME_INTERVAL;
     public static ConfigSpec.Entry<String> MAX_HEALTH_FORMULA;
     public static ConfigSpec.Entry<String> ATTACK_DAMAGE_FORMULA;
@@ -57,7 +57,7 @@ public final class NaturesBetrayalConfig {
         XRAY_TARGET = generalSection.comment("If true, mobs can detect and target players through walls and blocks").define("xray_target", true);
         GROUND_MOVEMENT_SPEED_MODIFIER = generalSection.comment("Speed multiplier for land mobs while chasing a target").define("ground_movement_speed_modifier", 1.2D, 0.0D, 1024.0D);
         WATER_MOVEMENT_SPEED_MODIFIER = generalSection.comment("Swimming speed multiplier, horizontal and vertical").define("water_movement_speed_modifier", 1.0D, 0.0D, 1024.0D);
-        POISON_CAN_KILL = generalSection.comment("Pison can kill").define("poison_can_kill", true);
+        POISON_CAN_KILL = generalSection.comment("Poison can kill").define("poison_can_kill", true);
         BLOCKS_TO_BREAK = generalSection.comment("Blocks and BlockTags that mobs search for and attempt to break").defineList("blocks_to_break", List.of(
                 "minecraft:chest", "minecraft:barrel", "minecraft:wall_torch", "minecraft:torch", "minecraft:soul_torch", "minecraft:soul_wall_torch",
                 "minecraft:redstone_torch", "minecraft:redstone_wall_torch", "minecraft:redstone_lamp",
@@ -77,16 +77,17 @@ public final class NaturesBetrayalConfig {
         generalSection.pop();
 
         ConfigSpec.Builder.Section difficultySection = builder.push("Difficulty");
-        LEVEL_DISTANCE_INTERVAL = difficultySection.comment("Distance in chunks to the dimension spawn").define("level_distance_interval", 2);
-        MAX_LEVEL_INTERVAL = difficultySection.comment("Max level").define("max_level_interval", 200);
-        TIME_INTERVAL = difficultySection.comment("Time in ticks when timeMultiplier increase").define("time_interval", 200);
-        difficultySection.comment("Variables that can be used: base, level, timeMultiplier");
+        LEVEL_DISTANCE_INTERVAL = difficultySection.comment("Number of chunks from spawn required to increase the difficulty level by 1").define("level_distance_interval", 2);
+        MAX_LEVEL = difficultySection.comment("Maximum difficulty level").define("max_level", 200);
+        TIME_INTERVAL = difficultySection.comment("Number of game ticks required to increase the time multiplier by 1").define("time_interval", 200);
+
+        difficultySection.comment("Available variables: base (original attribute value), level (distance-based difficulty level), timeMultiplier (time-based difficulty multiplier), maxLevel (configured maximum difficulty level)");
         MAX_HEALTH_FORMULA = difficultySection.define("max_health_formula", "base * (1.04 ^ level)");
         ATTACK_DAMAGE_FORMULA = difficultySection.define("attack_damage_formula", "base * (1.02685 ^ level)");
         ARMOR_FORMULA = difficultySection.define("armor_formula", "base * (1.01271 ^ level)");
-        KNOCKBACK_RESISTANCE_FORMULA = difficultySection.define("knockback_resistance_formula", "0.7 * (1.02^level - 1) / (1.02^200 - 1)");
+        KNOCKBACK_RESISTANCE_FORMULA = difficultySection.define("knockback_resistance_formula", "0.7 * (1.02^level - 1) / (1.02 ^ maxLevel - 1)");
         MOVEMENT_SPEED_FORMULA  = difficultySection.define("movement_speed_formula", "base * (1.00521 ^ level)");
-        MOVEMENT_EFFICIENCY_FORMULA = difficultySection.define("movement_efficiency_formula", "0.8 * level / 200");
+        MOVEMENT_EFFICIENCY_FORMULA = difficultySection.define("movement_efficiency_formula", "0.8 * level / maxLevel");
         SAFE_FALL_DISTANCE_FORMULA = difficultySection.define("safe_fall_distance_formula", "base * (1.00953 ^ level)");
 
         difficultySection.pop();

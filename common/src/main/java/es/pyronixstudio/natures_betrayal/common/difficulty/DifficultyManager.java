@@ -18,7 +18,7 @@ public class DifficultyManager {
     public DifficultyManager(){
         this.distanceInterval = NaturesBetrayalConfig.LEVEL_DISTANCE_INTERVAL.get();
         this.timeInterval = NaturesBetrayalConfig.TIME_INTERVAL.get();
-        this.maxLevel = NaturesBetrayalConfig.MAX_LEVEL_INTERVAL.get();
+        this.maxLevel = NaturesBetrayalConfig.MAX_LEVEL.get();
     }
 
 
@@ -33,20 +33,32 @@ public class DifficultyManager {
 
         int level = Math.min(maxLevel, (int) Math.sqrt(distanceSquared) / distanceInterval);
         long timeMultiplier = serverLevel.getGameTime() / timeInterval;
-
+        DifficultyContext context = new DifficultyContext(level, maxLevel, timeMultiplier);
 
         AttributeUtil.setIfContains(mob, Attributes.MAX_HEALTH, instance -> {
             RangedAttributeAccessor attributeAccessor = (RangedAttributeAccessor) instance.getAttribute().value();
             attributeAccessor.maxValue(Double.MAX_VALUE);
-            return difficultyFormulas.maxHealth(instance.getBaseValue(), level, timeMultiplier);
+            return difficultyFormulas.calculate(context, instance.getBaseValue(), difficultyFormulas.maxHealthFormula);
         });
+
         mob.setHealth(mob.getMaxHealth());
-        AttributeUtil.setIfContains(mob, Attributes.MOVEMENT_SPEED, instance -> difficultyFormulas.movementSpeed(instance.getBaseValue(), level, timeMultiplier));
-        AttributeUtil.setIfContains(mob, Attributes.MOVEMENT_EFFICIENCY, instance -> difficultyFormulas.movementEfficiency(instance.getBaseValue(), level, timeMultiplier));
-        AttributeUtil.setIfContains(mob, Attributes.ATTACK_DAMAGE, instance -> difficultyFormulas.attackDamage(instance.getBaseValue(), level, timeMultiplier));
-        AttributeUtil.setIfContains(mob, Attributes.ARMOR, instance -> difficultyFormulas.armor(instance.getBaseValue(), level, timeMultiplier));
-        AttributeUtil.setIfContains(mob, Attributes.KNOCKBACK_RESISTANCE, instance -> difficultyFormulas.knockback(instance.getBaseValue(), level, timeMultiplier));
-        AttributeUtil.setIfContains(mob, Attributes.SAFE_FALL_DISTANCE, instance -> difficultyFormulas.safeFallDistance(instance.getBaseValue(), level, timeMultiplier));
+        AttributeUtil.setIfContains(mob, Attributes.MOVEMENT_SPEED,
+                instance -> difficultyFormulas.calculate(context, instance.getBaseValue(), difficultyFormulas.movementSpeedFormula));
+
+        AttributeUtil.setIfContains(mob, Attributes.MOVEMENT_EFFICIENCY,
+                instance -> difficultyFormulas.calculate(context, instance.getBaseValue(), difficultyFormulas.movementEfficiencyFormula));
+
+        AttributeUtil.setIfContains(mob, Attributes.ATTACK_DAMAGE,
+                instance -> difficultyFormulas.calculate(context, instance.getBaseValue(), difficultyFormulas.attackDamageFormula));
+
+        AttributeUtil.setIfContains(mob, Attributes.ARMOR,
+                instance -> difficultyFormulas.calculate(context, instance.getBaseValue(), difficultyFormulas.armorFormula));
+
+        AttributeUtil.setIfContains(mob, Attributes.KNOCKBACK_RESISTANCE,
+                instance -> difficultyFormulas.calculate(context, instance.getBaseValue(), difficultyFormulas.knockbackFormula));
+
+        AttributeUtil.setIfContains(mob, Attributes.SAFE_FALL_DISTANCE,
+                instance -> difficultyFormulas.calculate(context, instance.getBaseValue(), difficultyFormulas.safeFallDistanceFormula));
 
 
     }

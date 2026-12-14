@@ -8,14 +8,14 @@ import redempt.crunch.functional.EvaluationEnvironment;
 
 public class DifficultyFormulas {
 
-    private static final String[] VAR_NAMES = {"base", "level", "timeMultiplier"};
-    private final CompiledExpression maxHealthFormula;
-    private final CompiledExpression attackDamageFormula;
-    private final CompiledExpression armorFormula;
-    private final CompiledExpression knockbackFormula;
-    private final CompiledExpression movementSpeedFormula;
-    private final CompiledExpression movementEfficiencyFormula;
-    private final CompiledExpression safeFallDistanceFormula;
+    private static final String[] VAR_NAMES = {"base", "level", "maxLevel", "timeMultiplier"};
+    public final CompiledExpression maxHealthFormula;
+    public final CompiledExpression attackDamageFormula;
+    public final CompiledExpression armorFormula;
+    public final CompiledExpression knockbackFormula;
+    public final CompiledExpression movementSpeedFormula;
+    public final CompiledExpression movementEfficiencyFormula;
+    public final CompiledExpression safeFallDistanceFormula;
 
 
     public DifficultyFormulas(){
@@ -30,33 +30,10 @@ public class DifficultyFormulas {
         this.safeFallDistanceFormula = fromConfig(NaturesBetrayalConfig.SAFE_FALL_DISTANCE_FORMULA, evaluationEnvironment);
     }
 
-    public double maxHealth(double base, int level, long timeMultiplier){
-        return maxHealthFormula.evaluate(base, level, timeMultiplier);
+    public double calculate(DifficultyContext ctx, double base, CompiledExpression compiledExpression){
+        return compiledExpression.evaluate(base, ctx.level, ctx.maxLevel, ctx.timeMultiplier);
     }
 
-    public double attackDamage(double base, int level, long timeMultiplier){
-        return attackDamageFormula.evaluate(base, level, timeMultiplier);
-    }
-
-    public double armor(double base, int level, long timeMultiplier){
-        return armorFormula.evaluate(base, level, timeMultiplier);
-    }
-
-    public double knockback(double base, int level, long timeMultiplier){
-        return knockbackFormula.evaluate(base, level, timeMultiplier);
-    }
-
-    public double movementSpeed(double base, int level, long timeMultiplier){
-        return movementSpeedFormula.evaluate(base, level, timeMultiplier);
-    }
-
-    public double movementEfficiency(double base, int level, long timeMultiplier){
-        return movementEfficiencyFormula.evaluate(base, level, timeMultiplier);
-    }
-
-    public double safeFallDistance(double base, int level, long timeMultiplier){
-        return safeFallDistanceFormula.evaluate(base, level, timeMultiplier);
-    }
 
     private CompiledExpression fromConfig(ConfigSpec.Entry<String> conf, EvaluationEnvironment evaluationEnvironment){
         return Crunch.compileExpression(conf.get(), evaluationEnvironment);
