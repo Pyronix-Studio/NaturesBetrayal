@@ -1,56 +1,34 @@
 package es.pyronixstudio.natures_betrayal.common.mixins.mobs.injects;
 
-import es.pyronixstudio.natures_betrayal.common.entity.equipment.MobEquipment;
+import es.pyronixstudio.natures_betrayal.common.NaturesBetrayal;
+import es.pyronixstudio.natures_betrayal.common.events.MobSpawnEvent;
+import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.ServerLevelAccessor;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Mob.class)
-public abstract class MobMixin extends LivingEntity implements MobEquipment {
+public abstract class MobMixin extends LivingEntity  {
 
-    @Unique
-    private ItemStack naturesBetrayal$rangedWeapon = ItemStack.EMPTY;
-    @Unique
-    private ItemStack naturesBetrayal$meleeWeapon = ItemStack.EMPTY;
-    @Unique
-    private ItemStack naturesBetrayal$tool = ItemStack.EMPTY;
 
     protected MobMixin(EntityType<? extends LivingEntity> entityType, Level level) {
         super(entityType, level);
     }
 
-    @Override
-    public ItemStack naturesBetrayal$getRangedWeapon() {
-        return this.naturesBetrayal$rangedWeapon;
-    }
-
-    @Override
-    public ItemStack naturesBetrayal$getMeleeWeapon() {
-        return this.naturesBetrayal$meleeWeapon;
-    }
-
-    @Override
-    public ItemStack naturesBetrayal$getTool() {
-        return this.naturesBetrayal$tool;
-    }
-
-    @Override
-    public void naturesBetrayal$setRangedWeapon(ItemStack stack) {
-        this.naturesBetrayal$rangedWeapon = stack;
-    }
-
-    @Override
-    public void naturesBetrayal$setMeleeWeapon(ItemStack stack) {
-        this.naturesBetrayal$meleeWeapon = stack;
-    }
-
-    @Override
-    public void naturesBetrayal$setTool(ItemStack stack) {
-        this.naturesBetrayal$tool = stack;
+    @Inject(method = "finalizeSpawn", at = @At("TAIL"))
+    private void finalizeSpawn(ServerLevelAccessor serverLevelAccessor, DifficultyInstance difficultyInstance, MobSpawnType mobSpawnType, SpawnGroupData spawnGroupData, CallbackInfoReturnable<SpawnGroupData> cir){
+        Mob mob = (Mob)(Object)this;
+        if(mob.level().isClientSide)return;
+        MobSpawnEvent spawnEvent = new MobSpawnEvent(mob);
+        NaturesBetrayal.eventHandler.call(spawnEvent);
     }
 
 }

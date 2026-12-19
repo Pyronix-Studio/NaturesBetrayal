@@ -40,7 +40,7 @@ public class TeleportMobGoal extends Goal {
     @Override
     public void start() {
         this.target = mob.getTarget();
-        this.cooldown = reducedTickDelay(40);
+        this.cooldown = reducedTickDelay(100);
 
     }
 
@@ -67,7 +67,7 @@ public class TeleportMobGoal extends Goal {
 
         if (canTeleport()) {
             teleportNear(target);
-            cooldown = reducedTickDelay(40);
+            cooldown = reducedTickDelay(100);
         }
     }
 

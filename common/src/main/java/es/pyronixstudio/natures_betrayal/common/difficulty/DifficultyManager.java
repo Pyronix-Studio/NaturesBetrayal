@@ -1,7 +1,8 @@
 package es.pyronixstudio.natures_betrayal.common.difficulty;
 
 import es.pyronixstudio.natures_betrayal.common.config.NaturesBetrayalConfig;
-import es.pyronixstudio.natures_betrayal.common.entity.equipment.EquipmentInjectorManager;import es.pyronixstudio.natures_betrayal.common.mixins.mobs.accessor.RangedAttributeAccessor;
+import es.pyronixstudio.natures_betrayal.common.entity.equipment.EquipmentInjectorManager;
+import es.pyronixstudio.natures_betrayal.common.mixins.mobs.accessor.RangedAttributeAccessor;
 import es.pyronixstudio.natures_betrayal.common.util.AttributeUtil;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attributes;

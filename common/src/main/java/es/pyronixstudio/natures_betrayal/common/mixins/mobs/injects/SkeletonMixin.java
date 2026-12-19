@@ -2,7 +2,7 @@ package es.pyronixstudio.natures_betrayal.common.mixins.mobs.injects;
 
 import es.pyronixstudio.natures_betrayal.common.config.NaturesBetrayalConfig;
 import es.pyronixstudio.natures_betrayal.common.entity.ai.EnumToolActivated;
-import es.pyronixstudio.natures_betrayal.common.entity.equipment.MobEquipment;
+import es.pyronixstudio.natures_betrayal.common.entity.skeleton.SkeletonExtension;
 import es.pyronixstudio.natures_betrayal.common.registries.Registries;
 import es.pyronixstudio.natures_betrayal.common.util.EnchantUtil;
 import net.minecraft.nbt.CompoundTag;
@@ -24,7 +24,15 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(AbstractSkeleton.class)
-public abstract class SkeletonMixin extends Monster implements MobEquipment {
+public abstract class SkeletonMixin extends Monster implements SkeletonExtension {
+
+    @Unique
+    private ItemStack naturesBetrayal$rangedWeapon = ItemStack.EMPTY;
+    @Unique
+    private ItemStack naturesBetrayal$meleeWeapon = ItemStack.EMPTY;
+    @Unique
+    private ItemStack naturesBetrayal$tool = ItemStack.EMPTY;
+
 
     @Unique
     private EnumToolActivated naturesBetrayal$toolUsing = EnumToolActivated.RANGED;
@@ -35,8 +43,8 @@ public abstract class SkeletonMixin extends Monster implements MobEquipment {
 
     @Inject(method = "populateDefaultEquipmentSlots", at = @At("TAIL"))
     private void naturesBetrayal$populateDefaultEquipmentSlots(RandomSource random, DifficultyInstance difficulty, CallbackInfo ci) {
-        this.naturesBetrayal$setRangedWeapon(getWeaponItem());
-        this.naturesBetrayal$setMeleeWeapon(getItem(this.naturesBetrayal$getMeleeWeapon(), Items.IRON_SWORD, true));
+        naturesBetrayal$rangedWeapon = getWeaponItem();
+        naturesBetrayal$meleeWeapon = getItem(naturesBetrayal$meleeWeapon, Items.IRON_SWORD, true);
     }
 
     @Inject(method = "aiStep", at = @At("TAIL"))
@@ -67,19 +75,19 @@ public abstract class SkeletonMixin extends Monster implements MobEquipment {
 
     @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
     private void naturesBetrayal$readAdditionalSaveData(CompoundTag compoundTag, CallbackInfo ci) {
-        this.naturesBetrayal$setRangedWeapon(getItem(ItemStack.parseOptional(registryAccess(), compoundTag.getCompound(Registries.KEYS.RANGED_WEAPON)), Items.BOW, false));
-        this.naturesBetrayal$setMeleeWeapon(getItem(ItemStack.parseOptional(registryAccess(), compoundTag.getCompound(Registries.KEYS.MELEE_WEAPON)), Items.IRON_SWORD, true));
-        this.naturesBetrayal$setTool(ItemStack.parseOptional(registryAccess(), compoundTag.getCompound(Registries.KEYS.MOB_TOOL)));
+        naturesBetrayal$rangedWeapon = getItem(ItemStack.parseOptional(registryAccess(), compoundTag.getCompound(Registries.KEYS.RANGED_WEAPON)), Items.BOW, false);
+        naturesBetrayal$meleeWeapon = getItem(ItemStack.parseOptional(registryAccess(), compoundTag.getCompound(Registries.KEYS.MELEE_WEAPON)), Items.IRON_SWORD, true);
+        naturesBetrayal$tool = ItemStack.parseOptional(registryAccess(), compoundTag.getCompound(Registries.KEYS.MOB_TOOL));
         naturesBetrayal$toolUsing = EnumToolActivated.VALUES[compoundTag.getInt(Registries.KEYS.TOOL_ACTIVATED)];
     }
 
     @Override
     public void addAdditionalSaveData(CompoundTag compound) {
         super.addAdditionalSaveData(compound);
-        compound.put(Registries.KEYS.RANGED_WEAPON, naturesBetrayal$getRangedWeapon().save(registryAccess()));
-        compound.put(Registries.KEYS.MELEE_WEAPON, naturesBetrayal$getMeleeWeapon().save(registryAccess()));
-        if(!naturesBetrayal$getTool().isEmpty())
-            compound.put(Registries.KEYS.MOB_TOOL, naturesBetrayal$getTool().save(registryAccess()));
+        compound.put(Registries.KEYS.RANGED_WEAPON, naturesBetrayal$rangedWeapon.save(registryAccess()));
+        compound.put(Registries.KEYS.MELEE_WEAPON, naturesBetrayal$meleeWeapon.save(registryAccess()));
+        if(!naturesBetrayal$tool.isEmpty())
+            compound.put(Registries.KEYS.MOB_TOOL, naturesBetrayal$tool.save(registryAccess()));
 
         compound.putInt(Registries.KEYS.TOOL_ACTIVATED, naturesBetrayal$toolUsing.ordinal());
 
@@ -102,21 +110,26 @@ public abstract class SkeletonMixin extends Monster implements MobEquipment {
     private void naturesBetrayal$SetMeleeWeapon() {
         if(naturesBetrayal$toolUsing == EnumToolActivated.MELEE)return;
         naturesBetrayal$toolUsing = EnumToolActivated.MELEE;
-        setItemSlot(EquipmentSlot.MAINHAND, naturesBetrayal$getMeleeWeapon());
+        setItemSlot(EquipmentSlot.MAINHAND, naturesBetrayal$meleeWeapon);
     }
 
     @Unique
     private void naturesBetrayal$SetRangedWeapon() {
         if(naturesBetrayal$toolUsing == EnumToolActivated.RANGED)return;
         naturesBetrayal$toolUsing = EnumToolActivated.RANGED;
-        setItemSlot(EquipmentSlot.MAINHAND, naturesBetrayal$getRangedWeapon());
+        setItemSlot(EquipmentSlot.MAINHAND, naturesBetrayal$rangedWeapon);
+    }
+
+    @Override
+    public void naturesBetrayal$SetTool(ItemStack stack) {
+        this.naturesBetrayal$tool = stack;
     }
 
     @Unique
     private void naturesBetrayal$SetTool() {
-        if(naturesBetrayal$getTool().isEmpty())return;
+        if(naturesBetrayal$tool.isEmpty())return;
         if(naturesBetrayal$toolUsing == EnumToolActivated.TOOL)return;
         naturesBetrayal$toolUsing = EnumToolActivated.TOOL;
-        setItemSlot(EquipmentSlot.MAINHAND, naturesBetrayal$getTool());
+        setItemSlot(EquipmentSlot.MAINHAND, naturesBetrayal$tool);
     }
 }

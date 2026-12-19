@@ -1,6 +1,7 @@
 package es.pyronixstudio.natures_betrayal.common.entity.equipment;
 
 import es.pyronixstudio.natures_betrayal.common.difficulty.DifficultyContext;
+import es.pyronixstudio.natures_betrayal.common.entity.skeleton.SkeletonExtension;
 import es.pyronixstudio.natures_betrayal.common.registries.Registries;
 import net.minecraft.data.Main;
 import net.minecraft.util.RandomSource;
@@ -35,8 +36,8 @@ public class EquipmentInjectorManager {
                        .count(1)
                        .disableSet()
                        .onEquip((entity, stack) -> {
-                           MobEquipment mobEquipment = (MobEquipment) entity;
-                           mobEquipment.naturesBetrayal$setTool(stack);
+                           SkeletonExtension skeletonExtension = (SkeletonExtension) entity;
+                           skeletonExtension.naturesBetrayal$SetTool(stack);
                        }))
                .add(EquipmentContext.EquipmentEntryBuilder.builder()
                        .probExpression(equipmentFormulas.skeletonExplosiveArrowProb)
