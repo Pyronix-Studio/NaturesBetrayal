@@ -3,6 +3,7 @@ package es.pyronixstudio.natures_betrayal.common;
 import com.mojang.logging.LogUtils;
 import es.pyronixstudio.natures_betrayal.common.config.NaturesBetrayalConfig;
 import es.pyronixstudio.natures_betrayal.common.difficulty.DifficultyManager;
+import es.pyronixstudio.natures_betrayal.common.entity.equipment.EquipmentInjectorManager;
 import es.pyronixstudio.natures_betrayal.common.events.Events;
 import es.pyronixstudio.natures_betrayal.common.registries.Registries;
 import es.pyronixstudio.util.events.EventHandler;
@@ -38,8 +39,11 @@ public class NaturesBetrayal {
         NaturesBetrayalConfig.load(resolveConfigPath());
         Registries.load();
         Events.start();
-        INSTANCE.difficultyManager = new DifficultyManager();
+    }
 
+    public static void onFinishLoading(){
+        INSTANCE.difficultyManager = new DifficultyManager();
+        EquipmentInjectorManager.load();
     }
 
     private static Path resolveConfigPath(){

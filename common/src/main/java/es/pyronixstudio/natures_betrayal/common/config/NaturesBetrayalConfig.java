@@ -38,6 +38,13 @@ public final class NaturesBetrayalConfig {
 
     public static ConfigSpec.Entry<Double> SKELETON_MELEE_WEAPON;
     public static ConfigSpec.Entry<Boolean> SKELETON_SLIDING_FIX;
+    public static ConfigSpec.Entry<String> SKELETON_PICKAXE_EQUIP_FORMULA;
+    public static ConfigSpec.Entry<String> SKELETON_EXPLOSIVE_ARROW_EQUIP_FORMULA;
+
+
+    public static ConfigSpec.Entry<String> ZOMBIE_PICKAXE_EQUIP_FORMULA;
+    public static ConfigSpec.Entry<String> ZOMBIE_TNT_EQUIP_FORMULA;
+
 
     public static ConfigSpec.Entry<Boolean> GHAST_NOT_LINE_SIGHT;
     public static ConfigSpec.Entry<Double> GHAST_SHOOT_RANGE;
@@ -104,6 +111,8 @@ public final class NaturesBetrayalConfig {
         ConfigSpec.Builder.Section skeletonSection = builder.push("Skeleton");
         SKELETON_MELEE_WEAPON = skeletonSection.comment("Distance in blocks at which skeletons put away the bow and fight with a melee weapon").define("melee_weapon", 3.5D, 0.0D, MAX_DISTANCE);
         SKELETON_SLIDING_FIX = skeletonSection.comment("If true, fixes skeletons continuing to slide after losing their target").define("skeleton_sliding_fix", true);
+        SKELETON_PICKAXE_EQUIP_FORMULA = skeletonSection.comment("").define("skeleton_pickaxe_equip_formula", "fmin(100, 10 * level)");
+        SKELETON_EXPLOSIVE_ARROW_EQUIP_FORMULA = skeletonSection.comment("").define("skeleton_explosive_arrow_equip_formula", "50");
         skeletonSection.pop();
 
 
@@ -114,8 +123,10 @@ public final class NaturesBetrayalConfig {
         ghastSection.pop();
 
 
-
-
+        ConfigSpec.Builder.Section zombieSection = builder.push("Zombie");
+        ZOMBIE_PICKAXE_EQUIP_FORMULA = zombieSection.comment("").define("zombie_pickaxe_equip_formula", "fmin(100, 10 * level)");
+        ZOMBIE_TNT_EQUIP_FORMULA = zombieSection.comment("").define("zombie_tnt_equip_formula", "50");
+        zombieSection.pop();
 
         builder.build().load();
     }

@@ -1,7 +1,7 @@
 package es.pyronixstudio.natures_betrayal.common.difficulty;
 
 import es.pyronixstudio.natures_betrayal.common.config.NaturesBetrayalConfig;
-import es.pyronixstudio.natures_betrayal.common.mixins.mobs.accessor.RangedAttributeAccessor;
+import es.pyronixstudio.natures_betrayal.common.entity.equipment.EquipmentInjectorManager;import es.pyronixstudio.natures_betrayal.common.mixins.mobs.accessor.RangedAttributeAccessor;
 import es.pyronixstudio.natures_betrayal.common.util.AttributeUtil;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -35,10 +35,13 @@ public class DifficultyManager {
         long timeMultiplier = serverLevel.getGameTime() / timeInterval;
         DifficultyContext context = new DifficultyContext(level, maxLevel, timeMultiplier);
 
+        EquipmentInjectorManager.INSTANCE.populate(mob, context);
+
         AttributeUtil.setIfContains(mob, Attributes.MAX_HEALTH, instance -> {
             RangedAttributeAccessor attributeAccessor = (RangedAttributeAccessor) instance.getAttribute().value();
             attributeAccessor.maxValue(Double.MAX_VALUE);
-            return difficultyFormulas.calculate(context, instance.getBaseValue(), difficultyFormulas.maxHealthFormula);
+            double raw = difficultyFormulas.calculate(context, instance.getBaseValue(), difficultyFormulas.maxHealthFormula);
+            return Math.round(raw * 100.0D) / 100.0D;
         });
 
         mob.setHealth(mob.getMaxHealth());

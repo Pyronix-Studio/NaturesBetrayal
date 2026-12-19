@@ -6,6 +6,7 @@ import es.pyronixstudio.util.events.EventListener;
 import es.pyronixstudio.util.events.Subscribe;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 
 public class EntityEvents implements EventListener {
@@ -22,7 +23,8 @@ public class EntityEvents implements EventListener {
 
     @Subscribe
     public void mobSpawnEvent(MobSpawnEvent event){
-        NaturesBetrayal.INSTANCE.difficultyManager.modifyAttributes(event.mob());
+        Mob mob = event.mob();
+        NaturesBetrayal.INSTANCE.difficultyManager.modifyAttributes(mob);
     }
 
 }
