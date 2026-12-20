@@ -33,6 +33,6 @@ public final class GoalPaths {
                 end.getY(),
                 end.getZ() + 0.5
         );
-        return endDistance < distance;
+        return endDistance < (distance * distance);
     }
 }

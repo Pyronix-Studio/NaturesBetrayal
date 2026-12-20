@@ -12,7 +12,6 @@ import net.minecraft.world.level.Level;
 public class SpawnTntGoal extends Goal {
 
     private final PathfinderMob mob;
-    private LivingEntity target;
     private int cooldown;
 
     public SpawnTntGoal(PathfinderMob mob){
@@ -30,13 +29,11 @@ public class SpawnTntGoal extends Goal {
 
     @Override
     public void start() {
-        this.target = mob.getTarget();
         this.cooldown = reducedTickDelay(100);
     }
 
     @Override
     public void stop() {
-        this.target = null;
     }
 
     @Override

@@ -19,6 +19,7 @@ import net.minecraft.world.entity.ai.goal.WrappedGoal;
 import net.minecraft.world.entity.item.PrimedTnt;
 import net.minecraft.world.entity.monster.AbstractSkeleton;
 import net.minecraft.world.entity.monster.Creeper;
+import net.minecraft.world.entity.monster.Drowned;
 import net.minecraft.world.entity.monster.Stray;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.level.Level;
@@ -39,6 +40,7 @@ public class ZombieInjector implements IClassTypeInjector {
     @Override
     public void inject(Mob mob, GoalSelector goalSelector, GoalSelector targetSelector, EntityType<?> entityType, Level level) {
         if(!(mob instanceof PathfinderMob pf))return;
+        if(mob instanceof Drowned)return;
         desplazarGoals(2, goalSelector);
 
         WrappedGoal zombieAttack = cutWrappedGoal(goalSelector, MeleeAttackGoal.class);

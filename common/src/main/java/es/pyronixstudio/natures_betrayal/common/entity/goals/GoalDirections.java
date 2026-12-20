@@ -6,9 +6,7 @@ import net.minecraft.world.entity.LivingEntity;
 
 public final class GoalDirections {
 
-    private GoalDirections() {
-    }
-
+    private GoalDirections() {}
 
     public static Direction primary(LivingEntity from, LivingEntity to) {
         double dx = to.getX() - from.getX();
